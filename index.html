@@ -1179,14 +1179,15 @@ function spawn() {
       spi = el.length ? el[(G.dn - 1 + (G.d0 == null ? G.d0 = rnd() * el.length | 0 : G.d0)) % el.length] : -G.dn;
     }
   } else if (SPECIALS.length) {
-    const rate = parseFloat(window.JNR_SPECIAL_RATE);
-    let hit;
-    if (rate >= 0) hit = rnd() < Math.min(1, rate);
-    else {
-      G.spN = (G.spN || 0) + 1;
-      hit = G.spN > (window.JNR_SPECIAL_EVERY || 5);
-      if (hit) G.spN = 0;
-    }
+    const gp = Array.isArray(window.JNR_SPECIAL_GAP) ? window.JNR_SPECIAL_GAP : [3, 5];
+    const g0 = Math.max(0, Math.round(+gp[0]) || 0), g1 = Math.max(g0, Math.round(+gp[1]) || g0);
+    const nGap = () => g0 + (rnd() * (g1 - g0 + 1) | 0);
+    if (G.spGap == null) G.spGap = nGap();
+    const hit = (G.spN || 0) >= G.spGap;
+    if (hit) {
+      G.spN = 0;
+      G.spGap = nGap();
+    } else G.spN = (G.spN || 0) + 1;
     if (hit) {
       if (!G.spBag || !G.spBag.length) G.spBag = SPECIALS.map((x, i) => i).sort(() => rnd() - 0.5);
       spi = G.spBag.pop();
