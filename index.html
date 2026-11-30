@@ -225,6 +225,7 @@ const D = {
   "開始營業": ["Open shop", "開店"],
   "紀錄 ": ["Slot ", "スロット "],
   "(空)": ["(Empty)", "(空)"],
+  "自動存檔": ["Autosave", "オートセーブ"],
   "覆蓋": ["Overwrite", "上書き"],
   "讀取": ["Load", "ロード"],
   "暫停中": ["Paused", "一時停止中"],
@@ -245,7 +246,6 @@ const D = {
   "全部靜音": ["Mute all", "すべてミュート"],
   "全部取消靜音": ["Unmute all", "すべてミュート解除"],
   "音量": ["Volume", "音量"],
-  "解鎖": ["Unlock", "解放"],
   "音樂音量": ["Music volume", "BGM音量"],
   "音效音量": ["Sound effects volume", "効果音の音量"],
   "靜音": ["Mute", "ミュート"],
@@ -1082,6 +1082,7 @@ function unpick(i) {
 function cancel() {
   G.serving = null;
   G.bowl = [];
+  G.bowlT = [];
   G.cook = null;
   G.noodle = null;
   zoomOut();
@@ -1178,9 +1179,15 @@ function spawn() {
       spi = el.length ? el[(G.dn - 1 + (G.d0 == null ? G.d0 = rnd() * el.length | 0 : G.d0)) % el.length] : -G.dn;
     }
   } else if (SPECIALS.length) {
-    G.spN = (G.spN || 0) + 1;
-    if (G.spN > (window.JNR_SPECIAL_EVERY || 5)) {
-      G.spN = 0;
+    const rate = parseFloat(window.JNR_SPECIAL_RATE);
+    let hit;
+    if (rate >= 0) hit = rnd() < Math.min(1, rate);
+    else {
+      G.spN = (G.spN || 0) + 1;
+      hit = G.spN > (window.JNR_SPECIAL_EVERY || 5);
+      if (hit) G.spN = 0;
+    }
+    if (hit) {
       if (!G.spBag || !G.spBag.length) G.spBag = SPECIALS.map((x, i) => i).sort(() => rnd() - 0.5);
       spi = G.spBag.pop();
     }
@@ -1253,8 +1260,8 @@ function bot(dt) {
     }
     return;
   }
-  const wrong = ITEMS.find((x) => x.lv <= lvl() && !c.order.includes(x.id)).id;
-  const tl = md === 0 ? c.order : md === 1 ? c.order.slice(0, -1) : [wrong, ...c.order.slice(0, -1)];
+  const wr = ITEMS.find((x) => x.lv <= lvl() && !c.order.includes(x.id));
+  const tl = md === 0 || !wr ? c.order : md === 1 ? c.order.slice(0, -1) : [wr.id, ...c.order.slice(0, -1)];
   if (G.bowl.length < tl.length) {
     pick(tl[G.bowl.length]);
     d.bt = 0.35;
@@ -1803,7 +1810,6 @@ function snap() {
     lv: lvl(),
     prog: prog(),
     order: s ? s.order.slice() : null,
-    sp: !!(s && s.spi != null),
     pf: s ? s.pat / s.max : 0,
     bowl: G.bowl.slice(),
     ups: { ...G.ups },
@@ -1840,14 +1846,40 @@ const putSaves = (a) => {
   } catch (e) {
   }
 };
+const saveData = () => ({ money: G.money, sales: G.sales, fame: G.fame, rep: G.rep, served: G.served, ups: G.ups, ti: G.ti, lvShown: G.lvShown, lv: lvl(), at: Date.now() });
 const saveGame = (i) => {
   const a = getSaves();
-  a[i] = { money: G.money, sales: G.sales, fame: G.fame, rep: G.rep, served: G.served, ups: G.ups, ti: G.ti, lvShown: G.lvShown, lv: lvl(), at: Date.now() };
+  a[i] = saveData();
   putSaves(a);
   return a;
 };
+const AKEY = "jnr_auto_v1";
+let AMEM = null;
+const getAuto = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(AKEY));
+    if (v && typeof v === "object" && v.at) return v;
+  } catch (e) {
+  }
+  return AMEM;
+};
+const autoSave = () => {
+  if (G.demo || G.scene !== "shop" || !(G.served > 0)) return;
+  AMEM = saveData();
+  try {
+    localStorage.setItem(AKEY, JSON.stringify(AMEM));
+  } catch (e) {
+  }
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) autoSave();
+});
+addEventListener("pagehide", autoSave);
+setInterval(() => {
+  if (!G.paused) autoSave();
+}, 3e4);
 const loadGame = (i) => {
-  const d = getSaves()[i];
+  const d = i === "auto" ? getAuto() : getSaves()[i];
   if (!d) return;
   G = mk();
   Object.assign(G, { money: d.money, dm: d.money, sales: d.sales, fame: d.fame, rep: d.rep, served: d.served, ups: d.ups || {}, ti: Object.fromEntries(Object.entries(d.ti || {}).map(([k, v]) => [k, Math.min(2, Math.max(0, v - (v > 2 ? 1 : 0)))])), lvShown: d.lvShown || 1 });
@@ -1880,7 +1912,7 @@ const fmtT = (t) => {
 };
 const Ico = ({ id }) => h("img", { className: "ico", src: ICON[id], draggable: false, alt: IT[id].n });
 function App() {
-  const [view, setView] = useState(() => document.documentElement.classList.contains("lp") ? "p" : "l"), [s, setS] = useState(snap()), [open, setOpen] = useState(false), [tut, setTut] = useState(null), [sv, setSv] = useState(null), [saves, setSaves] = useState(() => getSaves()), [pz, setPz] = useState(false), [mu, setMu] = useState(0), [lg, setLg] = useState(0), [st, setSt] = useState(false), [cr, setCr] = useState(false), cv = useRef();
+  const [view, setView] = useState(() => document.documentElement.classList.contains("lp") ? "p" : "l"), [s, setS] = useState(snap()), [open, setOpen] = useState(false), [tut, setTut] = useState(null), [sv, setSv] = useState(null), [saves, setSaves] = useState(() => getSaves()), [pz, setPz] = useState(false), [mu, setMu] = useState(0), [lg, setLg] = useState(0), [st, setSt] = useState(false), [cr, setCr] = useState(false), [au, setAu] = useState(() => getAuto()), cv = useRef();
   useEffect(() => {
     G.paused = open || pz || sv != null;
   }, [open, pz, sv]);
@@ -2048,8 +2080,9 @@ function App() {
           if (view === "l" && document.documentElement.classList.contains("sm")) goFull();
           setPz(false);
           setTut(0);
-        } }, "開始遊戲"), saves.some(Boolean) && h("button", { className: "btn big", onClick: () => {
+        } }, "開始遊戲"), (saves.some(Boolean) || au) && h("button", { className: "btn big", onClick: () => {
           setSaves(getSaves());
+          setAu(getAuto());
           setSv("load");
         } }, "繼續遊戲"), h("button", { className: "btn g", onClick: () => {
           G = mk();
@@ -2079,6 +2112,8 @@ function App() {
       !s.demo && !s.order && h("button", { className: "btn g tset", onClick: () => setSt(true) }, "設定"),
       !s.demo && !s.order && h("button", { className: "btn tleave", onClick: () => {
         if (G.serving) cancel();
+        autoSave();
+        setAu(getAuto());
         setScene("street");
       } }, "離開")
     ),
@@ -2132,12 +2167,21 @@ function App() {
       "div",
       { className: "bx", style: { width: "60%", borderColor: "#ffd24a", display: "flex", flexDirection: "column", gap: ".6em", padding: "1em 1.4em" } },
       h("div", { style: { fontSize: "1.5em", color: "#ffd24a" } }, sv === "save" ? "存檔" : "繼續遊戲"),
+      sv === "load" && au && h(
+        "div",
+        { key: "auto", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1em", padding: ".5em", border: "3px solid #3f8f3a", background: "#1f2a14" } },
+        h("span", null, "自動存檔 — " + "¥" + Math.round(au.money) + " · Lv" + au.lv + " · " + fmtT(au.at)),
+        h("button", { className: "btn g", onClick: () => {
+          loadGame("auto");
+          setSv(null);
+        } }, "讀取")
+      ),
       [0, 1, 2].map((i) => {
         const d = saves[i];
         return h(
           "div",
           { key: i, style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1em", padding: ".5em", border: "3px solid #8a4f24", background: "#3a1c10" } },
-          h("span", null, "紀錄 " + (i + 1) + " — " + (d ? "¥" + d.money + " · Lv" + d.lv + " · " + fmtT(d.at) : "(空)")),
+          h("span", null, "紀錄 " + (i + 1) + " — " + (d ? "¥" + Math.round(d.money) + " · Lv" + d.lv + " · " + fmtT(d.at) : "(空)")),
           sv === "save" ? h("button", { className: "btn g", onClick: () => {
             setSaves(saveGame(i));
           } }, d ? "覆蓋" : "存檔") : h("button", { className: "btn g", disabled: !d, onClick: () => {
