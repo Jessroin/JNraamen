@@ -1,7 +1,7 @@
 # 潔諾拉麵食堂 Jessroin Ramen Diner
 
 作者：潔諾 Jessroin（獨立開發）
-試玩連結：https://jessroin.github.io/JNraamen/
+試玩連結：https://ramen-game.jessroin.com/
 
 ## 專案簡介
 

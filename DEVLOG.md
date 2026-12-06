@@ -1,6 +1,6 @@
 # 開發日誌 — 潔諾拉麵食堂
 
-遊玩網址：https://jessroin.github.io/JNraamen/
+遊玩網址：https://ramen-game.jessroin.com/
 
 ---
 
