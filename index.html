@@ -139,7 +139,7 @@ const D = {
   "普通": ["Okay", "ふつう"],
   "差強人意": ["Meh", "いまいち"],
   "怒!": ["Angry!", "怒!"],
-  "歡迎來到潔諾拉麵食堂": ["Welcome to Jessroin Ramen Diner", "ようこそ、潔諾ラーメン食堂へ"],
+  "歡迎來到潔諾拉麵食堂": ["Welcome to Jessroin Ramen Shop", "ようこそ、潔諾ラーメン食堂へ"],
   "你是拉麵店的店員!接待客人、煮出好吃的拉麵,賺錢讓小店升級。": ["You're the ramen shop's staff! Welcome customers, cook delicious ramen, and earn money to upgrade your little shop.", "あなたはラーメン店の店員です!お客さんを迎えて、おいしいラーメンを作り、お金を稼いでお店をレベルアップさせましょう。"],
   "① 接待客人": ["① Welcome customers", "① お客さんを迎える"],
   "客人坐下後,頭上會出現點單泡泡。點一下等待中的客人,就能開始做他的拉麵。客人的耐心條見底會生氣離開。": ["Once a customer sits down, an order bubble appears above their head. Tap a waiting customer to start making their ramen. If the patience bar runs out, they'll get angry and leave.", "お客さんが席に座ると、頭の上に注文の吹き出しが出ます。待っているお客さんをタップすると、そのラーメン作りを始められます。我慢ゲージがなくなると、怒って帰ってしまいます。"],
@@ -279,7 +279,7 @@ function T(s) {
   if (CJK.test(r.replace(/[぀-ヿ]/g, "")) && TMISS.length < 200 && TMISS.indexOf(s) < 0) TMISS.push(s);
   return r;
 }
-const TT = () => LANG === "en" ? ["Jessroin's", "Ramen Diner"] : LANG === "ja" ? ["潔諾", "ラーメン食堂"] : ["潔諾", "拉麵食堂"];
+const TT = () => LANG === "en" ? ["Jessroin", "Ramen Shop"] : LANG === "ja" ? ["潔諾", "ラーメン食堂"] : ["潔諾", "拉麵食堂"];
 function setLang(l) {
   LANG = l;
   try {
@@ -288,7 +288,7 @@ function setLang(l) {
   }
   try {
     document.documentElement.lang = l === "zh" ? "zh-Hant" : l;
-    document.title = l === "en" ? "Jessroin's Ramen Diner" : l === "ja" ? "潔諾ラーメン食堂" : "潔諾拉麵食堂";
+    document.title = l === "en" ? "Jessroin Ramen Shop" : l === "ja" ? "潔諾ラーメン食堂" : "潔諾拉麵食堂";
   } catch (e) {
   }
 }
