@@ -161,7 +161,6 @@ const D = {
   "創作者:": ["Created by: ", "制作: "],
   "角色像素圖": ["Character pixel art", "キャラクターのドット絵"],
   "主廚": ["Chef", "店主"],
-  "網頁與 App 圖示": ["Website & app icon", "サイト・アプリのアイコン"],
   "一般客人、特殊客人": ["Regular & special customers", "一般のお客さん・特別なお客さん"],
   "音樂與音效": ["Music & sound effects", "音楽と効果音"],
   "背景音樂": ["Background music", "BGM"],
@@ -2067,7 +2066,7 @@ function App() {
       h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: ".8em" } }, h("div", { style: { fontSize: "1.3em", color: "#ffd24a" } }, "素材使用"), h("button", { className: "btn tb", onClick: () => setCr(false) }, "關閉")),
       CR_SEC("作者資訊", [h("div", { key: "an", style: { fontSize: "1.1em" } }, AUTH.name), AUTH.title && h("div", { key: "at", style: { color: "#cfa98a", marginBottom: ".4em" } }, AUTH.title), h("div", { key: "al", style: { display: "flex", flexWrap: "wrap", gap: ".3em .9em" } }, ...AUTH.links.map(([t, u], i) => CR_LINK(t, u, "k" + i)))], "s0"),
       CR_SEC("封面圖", [CR_ROW("標題封面插圖", "orig", ["創作者:" + AUTH.name], [h("img", { key: "cv", src: COVER, style: { height: "7em", border: "2px solid #6b3a22" } })], "cv")], "s1"),
-      CR_SEC("角色像素圖", [CR_ROW("主廚", "orig", ["創作者:" + AUTH.name], [CI(custImg.src, "4.4em")], "chef"), CR_ROW("網頁與 App 圖示", "orig", ["創作者:" + AUTH.name], [CI("icon-192.png", "3.4em")], "icon"), CR_ROW("一般客人、特殊客人", "orig", ["創作者:" + AUTH.name], sortN(CSRC.gen).slice(0, 1).map((x) => CI(x, "4.4em")).concat(sortN(CSRC.sp).slice(-3).map((x) => CI(x, "4.4em"))), "gen")], "s2"),
+      CR_SEC("角色像素圖", [CR_ROW("主廚", "orig", ["創作者:" + AUTH.name], [CI(custImg.src, "4.4em")], "chef"), CR_ROW("一般客人、特殊客人", "orig", ["創作者:" + AUTH.name], sortN(CSRC.gen).slice(0, 1).map((x) => CI(x, "4.4em")).concat(sortN(CSRC.sp).slice(-3).map((x) => CI(x, "4.4em"))), "gen")], "s2"),
       CR_SEC("音樂與音效", [["bgm", "背景音樂"], ["ui", "介面提示音"], ["brass", "黃銅小盤音效"], ["glass", "玻璃圈音效"]].map(([k, n]) => CR_ROW(n, "free", audioLines(k), null, "a" + k)), "s3"),
       CR_SEC("字型與程式庫", [CR_ROW("DotGothic16 字型", "oss", ["來源:Google Fonts", "授權:SIL Open Font License 1.1", CR_LINK("https://fonts.google.com/specimen/DotGothic16", "https://fonts.google.com/specimen/DotGothic16", "f1")], null, "f1"), CR_ROW("React", "oss", ["作者:Meta Platforms, Inc.", "授權:MIT License", CR_LINK("https://react.dev", "https://react.dev", "r1")], null, "r")], "s4"),
       CR_SEC("AI 生成內容", [CR_ROW("標題標誌", "ai", ["以 AI 生成(工具:Meta Muse)"], [h("img", { key: "lg", src: "logo.webp", style: { height: "3.4em" } })], "logo"), CR_ROW("店內場景", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], [h("img", { key: "sc", src: SCN, style: { height: "7em", border: "2px solid #6b3a22", imageRendering: "pixelated" } })], "scn"), CR_ROW("配料圖", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], ITEMS.map((i) => h("img", { key: i.id, src: ICON[i.id], title: i.n, style: { height: "2.6em", imageRendering: "pixelated" } })), "ing")], "s5")
