@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>潔諾拉麵食堂</title>
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>潔諾拉麵食堂</title><script>/* old github.io address: move to the new domain and carry jnr_* saves in the #hash (never sent to a server); the new domain imports only keys it does not have yet, so newer progress there is never overwritten */(function(){var N='https://ramen-game.jessroin.com/',L=localStorage,h=location;try{if(h.hostname==='jessroin.github.io'){var o={},n=0;for(var i=0;i<L.length;i++){var k=L.key(i);if(k.indexOf('jnr_')===0){o[k]=L.getItem(k);n++}}h.replace(N+(n?'#jnrmove='+encodeURIComponent(JSON.stringify(o)):''));return}var m=h.hash.match(/^#jnrmove=(.+)$/);if(m){history.replaceState(null,'',h.pathname+h.search);var d=JSON.parse(decodeURIComponent(m[1]));for(var k in d)if(k.indexOf('jnr_')===0&&typeof d[k]==='string'&&L.getItem(k)===null)L.setItem(k,d[k])}}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.ico">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a0d08"><link rel="apple-touch-icon" href="icon-192.png">
@@ -2070,7 +2070,7 @@ function App() {
       CR_SEC("角色像素圖", [CR_ROW("主廚", "orig", ["創作者:" + AUTH.name], [CI(custImg.src, "4.4em")], "chef"), CR_ROW("網頁與 App 圖示", "orig", ["創作者:" + AUTH.name], [CI("icon-192.png", "3.4em")], "icon"), CR_ROW("一般客人、特殊客人", "orig", ["創作者:" + AUTH.name], sortN(CSRC.gen).slice(0, 1).map((x) => CI(x, "4.4em")).concat(sortN(CSRC.sp).slice(-3).map((x) => CI(x, "4.4em"))), "gen")], "s2"),
       CR_SEC("音樂與音效", [["bgm", "背景音樂"], ["ui", "介面提示音"], ["brass", "黃銅小盤音效"], ["glass", "玻璃圈音效"]].map(([k, n]) => CR_ROW(n, "free", audioLines(k), null, "a" + k)), "s3"),
       CR_SEC("字型與程式庫", [CR_ROW("DotGothic16 字型", "oss", ["來源:Google Fonts", "授權:SIL Open Font License 1.1", CR_LINK("https://fonts.google.com/specimen/DotGothic16", "https://fonts.google.com/specimen/DotGothic16", "f1")], null, "f1"), CR_ROW("React", "oss", ["作者:Meta Platforms, Inc.", "授權:MIT License", CR_LINK("https://react.dev", "https://react.dev", "r1")], null, "r")], "s4"),
-      CR_SEC("AI 生成內容", [CR_ROW("標題標誌", "ai", ["以 AI 生成(工具:Meta Muse)"], [h("img", { key: "lg", src: "logo.png", style: { height: "3.4em" } })], "logo"), CR_ROW("店內場景", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], [h("img", { key: "sc", src: SCN, style: { height: "7em", border: "2px solid #6b3a22", imageRendering: "pixelated" } })], "scn"), CR_ROW("配料圖", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], ITEMS.map((i) => h("img", { key: i.id, src: ICON[i.id], title: i.n, style: { height: "2.6em", imageRendering: "pixelated" } })), "ing")], "s5")
+      CR_SEC("AI 生成內容", [CR_ROW("標題標誌", "ai", ["以 AI 生成(工具:Meta Muse)"], [h("img", { key: "lg", src: "logo.webp", style: { height: "3.4em" } })], "logo"), CR_ROW("店內場景", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], [h("img", { key: "sc", src: SCN, style: { height: "7em", border: "2px solid #6b3a22", imageRendering: "pixelated" } })], "scn"), CR_ROW("配料圖", "ai", ["以 AI 生成" + (AIT ? "(工具:" + AIT + ")" : "")], ITEMS.map((i) => h("img", { key: i.id, src: ICON[i.id], title: i.n, style: { height: "2.6em", imageRendering: "pixelated" } })), "ing")], "s5")
     )
   );
   const stRow = (k, lab) => {
@@ -2124,7 +2124,7 @@ function App() {
       h(
         "div",
         { className: "tcol", style: { position: "absolute", left: "5%", top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: "1.2em", pointerEvents: "none" } },
-        h("img", { className: "tlogo", src: "logo.png", alt: TT().join(" "), draggable: false }),
+        h("img", { className: "tlogo", src: "logo.webp", alt: TT().join(" "), draggable: false }),
         h("div", { className: "tbtn", style: { display: "flex", flexDirection: "column", gap: ".8em", alignItems: "flex-start" } }, h("button", { className: "btn big", onClick: () => {
           if (view === "l" && document.documentElement.classList.contains("sm")) goFull();
           setPz(false);
