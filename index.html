@@ -72,7 +72,7 @@ html.lp .wrap:has(.sv) .hudr{display:none}
 html.lp .wrap:has(.sv) .ov.hint.dm{position:absolute!important;top:.2em;left:0;right:0;padding:0;z-index:5}
 html.lp .tcol{left:0!important;right:0;justify-content:space-between!important;align-items:center!important;padding:4% 0 7%}
 html.lp .tt2{font-size:3.6em;text-align:center}
-.crbot{display:none}html.ll .tcol{left:1.5%!important}html.ll .crw{right:1%!important}html.lp .crtop{display:none}html.lp .crbot{display:block;flex:1 1 100%;pointer-events:auto;text-align:center;font-size:1.05em!important}
+.crbot{display:none}.crbot>*{font-size:1em!important}html.ll .tcol{left:1.5%!important}html.ll .crw{right:1%!important}html.lp .crtop{display:none}html.lp .crbot{display:block;flex:1 1 100%;pointer-events:auto;text-align:center;font-size:1.05em!important}
 .lz{position:relative;display:inline-block}.lz>.sz{visibility:hidden;white-space:pre}.lz>.lb{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.82em;line-height:1.1}button .lz>.lb,.rsl .lz>.lb{left:50%;transform:translate(-50%,-50%)}html[lang=ja] .lz>.lb{font-size:.9em}.it .lz{display:block;width:100%;text-align:center}.it .lz>.lb{font-size:.78em}html[lang=ja] .it .lz>.lb{font-size:.7em}
 .tt2.len .ch{font-size:.56em}.tt2.lja .ch{font-size:.66em}
 html.lp .tbtn{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:center!important;width:84%}
@@ -160,6 +160,7 @@ const D = {
   "⑥ 存檔": ["⑥ Saving", "⑥ セーブ"],
   "按畫面上的「存檔」就能儲存進度(暫停時也能存檔)。存檔是放在瀏覽器裡,換瀏覽器或清除網站資料後就會不見。如果用無痕視窗開,關掉視窗也會消失!準備好就開店吧!": ["Press “Save” on the screen to save your progress (you can also save while paused). Saves are stored in your browser, so they disappear if you switch browsers or clear site data. If you play in a private window, closing it will erase them too! Ready? Let’s open the shop!", "画面の「セーブ」を押すと進行状況を保存できます(ポーズ中もセーブ可能)。セーブはブラウザ内に保存されるため、ブラウザを変えたりサイトデータを消したりすると消えてしまいます。シークレットウィンドウで遊んだ場合は、ウィンドウを閉じても消えます!準備ができたら開店しましょう!"],
   "素材使用": ["Credits", "素材クレジット"],
+  "意見回饋": ["Feedback", "フィードバック"],
   "關閉": ["Close", "閉じる"],
   "作者資訊": ["Author", "作者情報"],
   "封面圖": ["Cover art", "表紙イラスト"],
@@ -2047,6 +2048,8 @@ function App() {
     cv.current.style.cursor = G.hover ? "pointer" : "default";
   };
   const un = unl().map((i) => i.id), star = Math.round(s.rep);
+  const FBU = "https://docs.google.com/forms/d/e/1FAIpQLSd0wga3WOZSfxi3PRd0rjfIxxqdrcddDpjubW2LIvuR8ugxsg/viewform";
+  const fbLink = (k) => h("a", { key: k, href: FBU, target: "_blank", rel: "noopener", style: { ...LNK, display: "inline-block" } }, "意見回饋");
   const LNK = { background: "none", border: "none", padding: ".3em .5em", font: "inherit", fontSize: "1.25em", whiteSpace: "nowrap", color: "#fff6dc", textDecoration: "underline", textShadow: "0 1px 3px #000,0 0 6px #000", cursor: "pointer" };
   const sortN = (a) => a.slice().sort((x, y) => (parseInt(x.match(/(\d+)\.png/)?.[1]) || 0) - (parseInt(y.match(/(\d+)\.png/)?.[1]) || 0));
   const CI = (src, hh) => h("img", { key: src.slice(-40), src, style: { height: hh || "3.4em", imageRendering: "pixelated", marginRight: ".35em", verticalAlign: "bottom" } });
@@ -2130,7 +2133,7 @@ function App() {
       "div",
       { className: "ov ttl", style: { inset: 0, background: "#f8dba9" } },
       h("div", { className: "cvbox", "aria-hidden": true }, h("div", { className: "cvin" }, h("img", { className: "cv-bg", src: "cover/bg.webp", alt: "", decoding: "async", fetchPriority: "high", draggable: false }), h("div", { className: "cvch" }, ...["rib", "backtop", "backlow", "hair", "bk5", "bk6", "body", "sd11", "sd12", "head", "blink1", "blink3", "blink4", "bang1", "bang2", "bang3", "band", "earl", "earr", "side1", "side2", "gloss"].map((n) => h("img", { key: n, className: "cv-" + n, src: "cover/" + n + ".webp", alt: "", decoding: "async", draggable: false }))), h("img", { className: "cv-tb", src: "cover/tb.webp", alt: "", decoding: "async", draggable: false }), h("i", { className: "stm s1" }), h("i", { className: "stm s2" }), h("i", { className: "stm s3" }), h("i", { className: "stm s4" }), h("i", { className: "stm s5" }), h("i", { className: "stm s6" }))),
-      h("div", { className: "crw", style: { position: "absolute", right: "3%", top: "1.5%", zIndex: 6, display: "flex", gap: ".6em", alignItems: "center" } }, h("button", { className: "crtop", onClick: () => setCr(true), style: LNK }, "素材使用")),
+      h("div", { className: "crw", style: { position: "absolute", right: "3%", top: "1.5%", zIndex: 6, display: "flex", gap: ".6em", alignItems: "center" } }, h("span", { className: "crtop" }, fbLink("fbt"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用"))),
       h(
         "div",
         { className: "tcol", style: { position: "absolute", left: "5%", top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: "1.2em", pointerEvents: "none" } },
@@ -2152,7 +2155,7 @@ function App() {
           G.dm = 5e3;
           G.spawnT = 0.1;
           G.scene = "shop";
-        }) }, "▶ 演示模式"), h("button", { className: "btn g", onClick: () => setSt(true) }, "設定"), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("button", { className: "crbot", onClick: () => setCr(true), style: LNK }, "素材使用"))
+        }) }, "▶ 演示模式"), h("button", { className: "btn g", onClick: () => setSt(true) }, "設定"), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("div", { className: "crbot" }, fbLink("fbb"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用")))
       )
     ),
     s.scene === "shop" && !s.order && h("div", { className: "ov", style: { top: "2%", left: "1.5%" } }, h("div", { className: "bx mny" }, h("div", { style: { color: "#ffd24a", fontSize: "1.5em" } }, "¥ " + s.money))),
