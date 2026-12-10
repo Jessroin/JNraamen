@@ -27,7 +27,7 @@ canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 .it{display:flex;flex-direction:column;align-items:center;gap:.2em;font:inherit;color:#f6e7c8;background:#3a1c10;border:3px solid #8a4f24;padding:.3em .5em;cursor:pointer}.it:hover{border-color:#ffd24a}
 .slot{width:3.2em;height:2.8em;border:2px dashed #8a4f24;display:flex;align-items:center;justify-content:center;font:inherit;color:inherit;background:none;padding:0}
 .tt2{position:relative;margin-top:2.5%;font-family:sans-serif;font-weight:900;font-size:4.8em;color:#fff;-webkit-text-stroke:.13em #e0455a;paint-order:stroke fill;text-shadow:none;letter-spacing:.06em;pointer-events:none}
-@keyframes gdp{50%{box-shadow:0 0 0 .25em #ffd24a,0 0 1em #ffd24a}}.btn.gd:not(:disabled){animation:gdp 1s infinite}.gdb{flex-wrap:wrap;gap:.4em;align-items:center}.btn.big{font-size:1.7em;padding:.35em 1.4em}.tt2 .ch{display:inline-block;animation:tw 1.8s steps(6) infinite}@keyframes tw{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.12em)}40%{transform:translateY(.03em)}}.tdot{display:inline-block;width:.7em;height:.7em;margin:0 .25em;background:#5a3a24;border:2px solid #000}.tdot.on{background:#ffd24a}
+@keyframes gdp{50%{box-shadow:0 0 0 .25em #ffd24a,0 0 1em #ffd24a}}.btn.gd:not(:disabled){animation:gdp 1s infinite;position:relative;overflow:visible}.btn.gd:not(:disabled)::after{content:"";position:absolute;left:50%;bottom:100%;margin:0 0 .15em -.55em;border:.55em solid transparent;border-top:.8em solid #ffd24a;border-bottom:0;filter:drop-shadow(0 2px 0 #000);animation:gda .5s ease-in-out infinite alternate;pointer-events:none}@keyframes gda{to{transform:translateY(-.45em)}}.upg>div:has(.btn.gd:not(:disabled)){gap:1.5em!important}.btn.big{font-size:1.7em;padding:.35em 1.4em}.tt2 .ch{display:inline-block;animation:tw 1.8s steps(6) infinite}@keyframes tw{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.12em)}40%{transform:translateY(.03em)}}.tdot{display:inline-block;width:.7em;height:.7em;margin:0 .25em;background:#5a3a24;border:2px solid #000}.tdot.on{background:#ffd24a}
 @keyframes bob{50%{transform:translateY(.1em) rotate(-1.5deg)}}
 .pop{animation:pop .5s steps(6)}.res{font-size:2.4em;color:#ffd24a;text-shadow:3px 3px 0 #000;animation:pop .5s steps(6)}
 @keyframes pop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
@@ -173,15 +173,16 @@ const D = {
   "敬請期待完整版,可以在各平台關注【潔諾】來關注更多開發進度!": ["Stay tuned for the full version! Follow 【Jessroin】 on social media for more development updates!", "完全版をお楽しみに!各SNSで【潔諾】をフォローして、開発状況をチェックしてください!"],
   "有任何美術繪製委託也歡迎來諮詢(偷偷打廣告)": ["Art commissions are welcome too — feel free to ask! (shameless plug)", "イラスト制作のご依頼もお気軽にご相談ください(こっそり宣伝)"],
   "繼續遊玩": ["Keep playing", "遊び続ける"],
-  "跳過教學": ["Skip tutorial", "チュートリアルをスキップ"],
-  "教學 ① 點一下等待中的客人,開始點餐": ["Tutorial ① Tap a waiting customer to take their order", "チュートリアル ① 待っているお客さんをタップして注文を受けよう"],
-  "教學 ① 等客人坐下後,點一下客人開始點餐": ["Tutorial ① When a customer sits down, tap them to take their order", "チュートリアル ① お客さんが座ったら、タップして注文を受けよう"],
-  "教學 ② 按「下鍋」開始煮麵": ["Tutorial ② Press \"Boil\" to start cooking the noodles", "チュートリアル ② 「茹でる」を押して麺を茹で始めよう"],
-  "教學 ③ 進度條走進綠色區間時,按「起鍋」!": ["Tutorial ③ When the bar reaches the green zone, press \"Lift!\"", "チュートリアル ③ ゲージが緑の範囲に入ったら「上げる!」を押そう!"],
-  "教學 ④ 照點單把配料放進碗裡,再按「上菜」": ["Tutorial ④ Add the ordered toppings to the bowl, then press \"Serve\"", "チュートリアル ④ 注文どおりにトッピングを入れて「提供する」を押そう"],
-  "教學 ⑤ 賺到錢了!按「店舖設備」看看": ["Tutorial ⑤ You earned money! Open \"Upgrades\"", "チュートリアル ⑤ お金を稼いだ!「店の設備」を開いてみよう"],
-  "教學 ⑥ 買下「保溫鍋」,讓客人更有耐心": ["Tutorial ⑥ Buy the \"Warming pot\" to make customers more patient", "チュートリアル ⑥ 「保温鍋」を買って、お客さんの我慢を長くしよう"],
-  "教學完成!記得隨時按「存檔」保存進度": ["Tutorial complete! Remember to press \"Save\" to keep your progress", "チュートリアル完了!「セーブ」で進行状況を保存するのを忘れずに"],
+  "跳過新手教學": ["Skip tutorial", "チュートリアルをスキップ"],
+  "點一下等待中的客人,開始點餐": ["Tap a waiting customer to take their order", "待っているお客さんをタップして注文を受けよう"],
+  "等客人坐下後,點一下客人開始點餐": ["When a customer sits down, tap them to take their order", "お客さんが座ったら、タップして注文を受けよう"],
+  "按「下鍋」開始煮麵": ["Press \"Boil\" to start cooking the noodles", "「茹でる」を押して麺を茹で始めよう"],
+  "進度條走進綠色區間時,按「起鍋」!": ["When the bar reaches the green zone, press \"Lift!\"", "ゲージが緑の範囲に入ったら「上げる!」を押そう!"],
+  "照點單把配料放進碗裡,再按「上菜」": ["Add the ordered toppings to the bowl, then press \"Serve\"", "注文どおりにトッピングを入れて「提供する」を押そう"],
+  "賺到錢了!按「店舖設備」看看": ["You earned money! Open \"Upgrades\"", "お金を稼いだ!「店の設備」を開いてみよう"],
+  "買下「保溫鍋」,讓客人更有耐心": ["Buy the \"Warming pot\" to make customers more patient", "「保温鍋」を買って、お客さんの我慢を長くしよう"],
+  "新手教學完成!記得隨時按「存檔」保存進度": ["Tutorial complete! Remember to press \"Save\" to keep your progress", "チュートリアル完了!「セーブ」で進行状況を保存するのを忘れずに"],
+  "新手教學": ["Tutorial", "チュートリアル"],
   "關閉": ["Close", "閉じる"],
   "作者資訊": ["Author", "作者情報"],
   "封面圖": ["Cover art", "表紙イラスト"],
@@ -1573,6 +1574,14 @@ function drawC(c) {
     R(bx - 1, by + bh + 1, bw2 + 2, 5, "#fff6dc");
     R(bx, by + bh + 2, bw2, 3, "#111");
     R(bx, by + bh + 2, bw2 * f, 3, f > 0.5 ? "#5fd35f" : f > 0.25 ? "#f2b84b" : "#e8452a");
+    if (G.guide && !G.serving) {
+      // 教學箭頭:指向等待中的客人
+      const ay = by - 4 - Math.round(Math.abs(Math.sin(G.t * 5)) * 3);
+      for (const [o, col] of [[1, "#000"], [0, "#ffd24a"]]) {
+        R(x - 1 + o, ay - 11 + o, 3, 6, col);
+        for (let i = 0; i < 5; i++) R(x - 4 + i + o, ay - 5 + i + o, 9 - 2 * i, 1, col);
+      }
+    }
   }
 }
 function lantern(x) {
@@ -1997,7 +2006,7 @@ function App() {
       }
     }
     [...root.children].forEach((el) => {
-      el.inert = !!m && el !== m && el.getAttribute("role") !== "status";
+      el.inert = !!m && el !== m && el.getAttribute("role") !== "status" && !(top === "open" && el.hasAttribute("data-g"));
     });
     if (go && go.focus) go.focus();
     // 鍵盤使用者的焦點因按鈕消失而掉到 body 時,移到下一個合理的控制項
@@ -2209,7 +2218,10 @@ function App() {
       { className: "ov hudr", style: { top: "2%", right: "1.5%", alignItems: "flex-start" } },
       h("div", { className: "bx lvbx" }, "店舖等級 Lv" + s.lv, h("div", { className: "bar", role: "progressbar", "aria-label": T("店舖等級"), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(Math.min(1, s.prog) * 100) }, h("i", { style: { width: Math.min(100, s.prog * 100) + "%" } }))),
       !s.demo && h("button", { className: "btn", onClick: () => setPz(true) }, "暫停"),
-      h("button", { className: "btn g" + (s.gd && s.sd && !s.ups.warm ? " gd" : ""), style: s.demo ? { pointerEvents: "none", filter: s.dshop ? "brightness(1.4)" : "none" } : null, onClick: () => setOpen(true) }, "店舖設備"),
+      h("button", { className: "btn g" + (s.gd && s.sd && !s.ups.warm ? " gd" : ""), style: s.demo ? { pointerEvents: "none", filter: s.dshop ? "brightness(1.4)" : "none" } : null, onClick: () => {
+        setOpen(true);
+        if (G.guide && !G.ups.warm) setTimeout(() => document.getElementById("up-warm")?.scrollIntoView({ block: "center" }), 60);
+      } }, "店舖設備"),
       !s.demo && h("div", { className: "brk" }),
       !s.demo && h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"),
       !s.demo && !s.order && h("button", { className: "btn g tsave", onClick: () => {
@@ -2229,11 +2241,18 @@ function App() {
     }) }, "退出")),
     s.gd > 0 && s.scene === "shop" && (() => {
       const g = s.ups.warm ? 7 : s.sd ? open ? 6 : 5 : !s.order ? 1 : s.noodle ? 4 : s.cook == null ? 2 : 3;
-      const tx = ["", s.wait ? "教學 ① 點一下等待中的客人,開始點餐" : "教學 ① 等客人坐下後,點一下客人開始點餐", "教學 ② 按「下鍋」開始煮麵", "教學 ③ 進度條走進綠色區間時,按「起鍋」!", "教學 ④ 照點單把配料放進碗裡,再按「上菜」", "教學 ⑤ 賺到錢了!按「店舖設備」看看", "教學 ⑥ 買下「保溫鍋」,讓客人更有耐心", "教學完成!記得隨時按「存檔」保存進度"][g];
+      const tx = ["", s.wait ? "點一下等待中的客人,開始點餐" : "等客人坐下後,點一下客人開始點餐", "按「下鍋」開始煮麵", "進度條走進綠色區間時,按「起鍋」!", "照點單把配料放進碗裡,再按「上菜」", "賺到錢了!按「店舖設備」看看", "買下「保溫鍋」,讓客人更有耐心", "新手教學完成!記得隨時按「存檔」保存進度"][g];
       const end = () => {
         G.guide = 0;
+        G.hint0 = 0;
       };
-      return h("div", { className: "ov hint gdb", "data-g": g, style: s.order || open ? { top: open ? "1%" : "14%", left: 0, right: 0, justifyContent: "center", zIndex: 30 } : { bottom: "3%", left: 0, right: 0, justifyContent: "center", zIndex: 30 } }, h("div", { className: "bx", style: { maxWidth: "88%", textAlign: "center", color: "#ffd24a" } }, tx), g < 7 ? h("button", { className: "btn tb", style: { background: "#555" }, onClick: end }, "跳過教學") : h("button", { className: "btn g tb gd", onClick: end }, "開始營業"));
+      return h("div", { className: "ov gdb", "data-g": g, role: "region", "aria-label": T("新手教學"), style: { left: 0, right: 0, justifyContent: "center", zIndex: 30, ...open ? { top: "1%" } : s.order ? { top: "12%" } : view === "p" ? { top: "17%" } : { bottom: "3%" } } }, h(
+        "div",
+        { className: "bx", style: { borderColor: "#ffd24a", display: "flex", flexDirection: "column", gap: ".4em", padding: ".6em 1em", maxWidth: "88%", minWidth: "16em" } },
+        h("div", { style: { color: "#ffd24a", fontSize: "1.15em" } }, "新手教學"),
+        h("div", { "aria-live": "polite", style: { lineHeight: 1.5 } }, tx),
+        h("div", { style: { display: "flex", justifyContent: "flex-end" } }, g < 7 ? h("button", { className: "btn tb", style: { background: "#555" }, onClick: end }, "跳過新手教學") : h("button", { className: "btn g tb gd", onClick: end }, "開始營業"))
+      ));
     })(),
     s.scene === "shop" && !s.order && !s.demo && s.hint && h("div", { className: "ov hint", style: { bottom: "3%", left: 0, right: 0, justifyContent: "center" } }, h("div", { className: "bx blink" }, "點擊等待中的客人開始點餐")),
     s.order && h(
