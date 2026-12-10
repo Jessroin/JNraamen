@@ -8,10 +8,11 @@ window.JNR_AUTHOR={
   name:'潔諾 Jessroin',
   title:'插畫家・獨立遊戲創作者',
   links:[
-    ['個人網站','https://jessroin.github.io/Jessroin-Commission-Website/'],
+    ['作品集網站','https://jessroin.github.io/Jessroin-Commission-Website/'],
     ['X (Twitter)','https://x.com/Jessroin'],
     ['Instagram','https://www.instagram.com/jessroin_0709/'],
-    ['Facebook','https://www.facebook.com/share/1CB3S7Phgd/']
+    ['Facebook','https://www.facebook.com/share/1CB3S7Phgd/'],
+    ['贊助開發或請我吃一塊蛋糕~','https://linktr.ee/jessroin']
   ]
 };
 
