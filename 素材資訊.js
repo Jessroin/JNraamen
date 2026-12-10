@@ -6,7 +6,7 @@
 // links 每一組是 ['顯示的名字','網址'],想新增、刪掉都可以。
 window.JNR_AUTHOR={
   name:'潔諾 Jessroin',
-  title:'插畫家・獨立遊戲創作者',
+  title:'日系繪師・獨立遊戲創作者',
   links:[
     ['作品集網站','https://jessroin.github.io/Jessroin-Commission-Website/'],
     ['X (Twitter)','https://x.com/Jessroin'],

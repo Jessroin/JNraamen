@@ -213,7 +213,7 @@ const D = {
   "以 AI 生成": ["Generated with AI", "AIで生成"],
   "(工具:": ["(Tool: ", "(ツール: "],
   "配料圖": ["Ingredient icons", "トッピングのアイコン"],
-  "插畫家・獨立遊戲創作者": ["Illustrator & indie game creator", "イラストレーター・インディーゲームクリエイター"],
+  "日系繪師・獨立遊戲創作者": ["Anime-style illustrator & indie game creator", "日本風イラストレーター・インディーゲームクリエイター"],
   "作品集網站": ["Portfolio", "ポートフォリオサイト"],
   "贊助開發或請我吃一塊蛋糕~": ["Support development or buy me a slice of cake~", "開発の支援やケーキ一切れのおごりはこちら~"],
   "曲目編號": ["Track No.", "曲番号"],
@@ -2119,7 +2119,7 @@ function App() {
   const CR_SEC = (t, kids, k) => h("div", { key: k, style: { marginBottom: "1.1em" } }, h("div", { style: { color: "#ffd24a", fontSize: "1.05em", borderBottom: "2px solid #6b3a22", paddingBottom: ".2em", marginBottom: ".5em" } }, t), ...kids);
   const CR_TAGS = { orig: ["原創", "#3f9a4a"], free: ["免費素材", "#3a78b8"], oss: ["開源授權", "#7a6a5a"], ai: ["AI 生成", "#c8428f"] };
   const CR_ROW = (n, tag, lines, imgs, k) => h("div", { key: k, style: { marginBottom: ".8em" } }, h("div", { style: { display: "flex", alignItems: "center", gap: ".5em", flexWrap: "wrap" } }, h("span", null, n)), ...(lines || []).map((l, i) => h("div", { key: "l" + i, style: { color: "#cfa98a", fontSize: ".92em" } }, l)), imgs && h("div", { style: { marginTop: ".3em", lineHeight: 0, display: "flex", flexWrap: "wrap", gap: ".3em", alignItems: "flex-end" } }, ...imgs));
-  const AUTH = window.JNR_AUTHOR || { name: "潔諾 Jessroin", title: "插畫家・獨立遊戲創作者", links: [["作品集網站", "https://jessroin.github.io/Jessroin-Commission-Website/"], ["X (Twitter)", "https://x.com/Jessroin"], ["Instagram", "https://www.instagram.com/jessroin_0709/"], ["Facebook", "https://www.facebook.com/share/1CB3S7Phgd/"], ["贊助開發或請我吃一塊蛋糕~", "https://linktr.ee/jessroin"]] };
+  const AUTH = window.JNR_AUTHOR || { name: "潔諾 Jessroin", title: "日系繪師・獨立遊戲創作者", links: [["作品集網站", "https://jessroin.github.io/Jessroin-Commission-Website/"], ["X (Twitter)", "https://x.com/Jessroin"], ["Instagram", "https://www.instagram.com/jessroin_0709/"], ["Facebook", "https://www.facebook.com/share/1CB3S7Phgd/"], ["贊助開發或請我吃一塊蛋糕~", "https://linktr.ee/jessroin"]] };
   const AC = window.JNR_AUDIO_CREDITS || {}, AIT = window.JNR_AI_TOOL || "";
   const audioLines = (k) => {
     const a = AC[k] || {};
