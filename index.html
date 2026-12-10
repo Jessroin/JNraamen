@@ -162,10 +162,10 @@ const D = {
   "素材使用": ["Credits", "素材クレジット"],
   "意見回饋": ["Feedback", "フィードバック"],
   "開發者的話": ["A Note from the Developer", "開発者より"],
-  "目前遊戲還在 Demo 階段,所以只有無盡模式。": ["The game is still a demo, so only Endless Mode is available for now.", "現在はまだデモ版のため、エンドレスモードのみ遊べます。"],
-  "未來預計會新增關卡功能和排行榜。": ["Stages and leaderboards are planned for the future.", "今後、ステージ機能とランキングを追加する予定です。"],
-  "此款遊戲為一人製作,所以開發進度比較緩慢。": ["This game is made by one person, so development is a bit slow.", "このゲームは一人で制作しているため、開発はゆっくり進んでいます。"],
-  "歡迎按底下的「意見回饋」按鈕,提供任何意見來讓這款遊戲更加完整!!!": ["Please use the Feedback button below to share any thoughts and help make this game better!!!", "下の「フィードバック」ボタンから、ゲームをより良くするためのご意見をぜひお寄せください!!!"],
+  "目前遊戲還在 Demo 階段所以只有無盡模式><": ["The game is still a demo, so only Endless Mode is available for now ><", "現在はまだデモ版のため、エンドレスモードのみ遊べます><"],
+  "未來預計會新增關卡功能和排行榜": ["Stages and leaderboards are planned for the future", "今後、ステージ機能とランキングを追加する予定です"],
+  "此款遊戲為一人製作,所以開發進度比較緩慢": ["This game is made by one person, so development is a bit slow", "このゲームは一人で制作しているため、開発はゆっくり進んでいます"],
+  "歡迎按右下角的「意見回饋」按鈕,提供任何意見來讓這款遊戲更加完整!": ["Please use the Feedback button in the bottom-right corner to share any thoughts and help make this game better!", "右下の「フィードバック」ボタンから、ゲームをより良くするためのご意見をぜひお寄せください!"],
   "確定": ["OK", "OK"],
   "感謝您的遊玩!": ["Thank you for playing!", "遊んでくれてありがとう!"],
   "目前您已解鎖遊戲所有功能~": ["You've unlocked every feature in the game~", "ゲームのすべての機能を解放しました~"],
@@ -2111,7 +2111,7 @@ function App() {
   );
   const mBtns = (...b) => h("div", { key: "mb", style: { display: "flex", gap: ".6em", justifyContent: "flex-end", flexWrap: "wrap", marginTop: ".4em" } }, ...b);
   const mP = (t, k) => h("div", { key: k }, t);
-  const ntPanel = () => modal("nt", "開發者的話", () => setNt(false), [mP("目前遊戲還在 Demo 階段,所以只有無盡模式。", 1), mP("未來預計會新增關卡功能和排行榜。", 2), mP("此款遊戲為一人製作,所以開發進度比較緩慢。", 3), mP("歡迎按底下的「意見回饋」按鈕,提供任何意見來讓這款遊戲更加完整!!!", 4), mBtns(h("a", { key: "fb", className: "btn g", href: FBU, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, "意見回饋"), h("button", { key: "ok", className: "btn", onClick: () => setNt(false) }, "確定"))]);
+  const ntPanel = () => modal("nt", "開發者的話", () => setNt(false), [mP("目前遊戲還在 Demo 階段所以只有無盡模式><", 1), mP("未來預計會新增關卡功能和排行榜", 2), mP("此款遊戲為一人製作,所以開發進度比較緩慢", 3), mP("歡迎按右下角的「意見回饋」按鈕,提供任何意見來讓這款遊戲更加完整!", 4), mBtns(h("button", { key: "ok", className: "btn", onClick: () => setNt(false) }, "確定"))]);
   const aiPanel = () => modal("ai", "作者資訊", () => setAi(false), [h("div", { key: "an", style: { fontSize: "1.1em" } }, AUTH.name), AUTH.title && h("div", { key: "at", style: { color: "#cfa98a" } }, AUTH.title), h("div", { key: "al", style: { display: "flex", flexWrap: "wrap", gap: ".3em .9em" } }, ...AUTH.links.map(([t, u], i) => CR_LINK(t, u, "k" + i))), mBtns(h("button", { key: "c", className: "btn", onClick: () => setAi(false) }, "關閉"))], 62);
   const finPanel = () => modal("fin", "感謝您的遊玩!", () => setFin(false), [mP("目前您已解鎖遊戲所有功能~", 1), mP("接下來您可以保留進度,繼續遊玩無盡模式。", 2), mP("敬請期待完整版,可以在各平台關注【潔諾】來關注更多開發進度!", 3), mP("有任何美術繪製委託也歡迎來諮詢(偷偷打廣告)", 4), mBtns(h("button", { key: "a", className: "btn g", onClick: () => setAi(true) }, "作者資訊"), h("button", { key: "c", className: "btn", onClick: () => setFin(false) }, "繼續遊玩"))]);
   const crPanel = () => h(
@@ -2178,7 +2178,7 @@ function App() {
       "div",
       { className: "ov ttl", style: { inset: 0, background: "#f8dba9" } },
       h("div", { className: "cvbox", "aria-hidden": true }, h("div", { className: "cvin" }, h("img", { className: "cv-bg", src: "cover/bg.webp", alt: "", decoding: "async", fetchPriority: "high", draggable: false }), h("div", { className: "cvch" }, ...["rib", "backtop", "backlow", "hair", "bk5", "bk6", "body", "sd11", "sd12", "head", "blink1", "blink3", "blink4", "bang1", "bang2", "bang3", "band", "earl", "earr", "side1", "side2", "gloss"].map((n) => h("img", { key: n, className: "cv-" + n, src: "cover/" + n + ".webp", alt: "", decoding: "async", draggable: false }))), h("img", { className: "cv-tb", src: "cover/tb.webp", alt: "", decoding: "async", draggable: false }), h("i", { className: "stm s1" }), h("i", { className: "stm s2" }), h("i", { className: "stm s3" }), h("i", { className: "stm s4" }), h("i", { className: "stm s5" }), h("i", { className: "stm s6" }))),
-      h("div", { className: "crw", style: { position: "absolute", right: "3%", top: "1.5%", zIndex: 6, display: "flex", gap: ".6em", alignItems: "center" } }, h("span", { className: "crtop" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbt"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用"))),
+      h("div", { className: "crw", style: { position: "absolute", right: "3%", bottom: "1.5%", zIndex: 6, display: "flex", gap: ".6em", alignItems: "center" } }, h("span", { className: "crtop" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbt"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用"))),
       h(
         "div",
         { className: "tcol", style: { position: "absolute", left: "5%", top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "center", gap: "1.2em", pointerEvents: "none" } },
