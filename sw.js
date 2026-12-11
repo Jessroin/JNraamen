@@ -1,4 +1,4 @@
-const C='jnr-v186';
+const C='jnr-v187';
 const STATIC_IMAGES=[
   './favicon.ico','./icon-192.png','./icon-512.png','./cover.webp','./logo.webp',
   './cover/bg.webp','./cover/tb.webp','./cover/rib.webp','./cover/backtop.webp','./cover/backlow.webp','./cover/hair.webp','./cover/bk5.webp','./cover/bk6.webp','./cover/body.webp','./cover/sd11.webp','./cover/sd12.webp','./cover/head.webp','./cover/blink1.webp','./cover/blink3.webp','./cover/blink4.webp','./cover/bang1.webp','./cover/bang2.webp','./cover/bang3.webp','./cover/band.webp','./cover/earl.webp','./cover/earr.webp','./cover/side1.webp','./cover/side2.webp','./cover/gloss.webp'
