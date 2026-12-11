@@ -27,7 +27,7 @@ canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 .it{display:flex;flex-direction:column;align-items:center;gap:.2em;font:inherit;color:#f6e7c8;background:#3a1c10;border:3px solid #8a4f24;padding:.3em .5em;cursor:pointer}.it:hover{border-color:#ffd24a}
 .slot{width:3.2em;height:2.8em;border:2px dashed #8a4f24;display:flex;align-items:center;justify-content:center;font:inherit;color:inherit;background:none;padding:0}
 .tt2{position:relative;margin-top:2.5%;font-family:sans-serif;font-weight:900;font-size:4.8em;color:#fff;-webkit-text-stroke:.13em #e0455a;paint-order:stroke fill;text-shadow:none;letter-spacing:.06em;pointer-events:none}
-@keyframes gdp{50%{box-shadow:0 0 0 .25em #ffd24a,0 0 1em #ffd24a}}.btn.gd:not(:disabled){animation:gdp 1s infinite;position:relative;overflow:visible}.btn.gd:not(:disabled)::after{content:"";position:absolute;left:50%;bottom:100%;margin:0 0 .15em -.55em;border:.55em solid transparent;border-top:.8em solid #ffd24a;border-bottom:0;filter:drop-shadow(0 2px 0 #000);animation:gda .5s ease-in-out infinite alternate;pointer-events:none}@keyframes gda{to{transform:translateY(-.45em)}}.upg>div:has(.btn.gd:not(:disabled)){gap:1.5em!important}.gdon button:not(.gd):not(.gk):not(.gdb button){filter:brightness(.45) grayscale(.6);cursor:not-allowed}.btn.big{font-size:1.7em;padding:.35em 1.4em}.tt2 .ch{display:inline-block;animation:tw 1.8s steps(6) infinite}@keyframes tw{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.12em)}40%{transform:translateY(.03em)}}.tdot{display:inline-block;width:.7em;height:.7em;margin:0 .25em;background:#5a3a24;border:2px solid #000}.tdot.on{background:#ffd24a}
+@keyframes gdp{50%{box-shadow:0 0 0 .25em #ffd24a,0 0 1em #ffd24a}}.btn.gd:not(:disabled){animation:gdp 1s infinite;position:relative;overflow:visible}.btn.gd:not(:disabled)::after{content:"";position:absolute;left:50%;bottom:100%;margin:0 0 .15em -.55em;border:.55em solid transparent;border-top:.8em solid #ffd24a;border-bottom:0;filter:drop-shadow(0 2px 0 #000);animation:gda .5s ease-in-out infinite alternate;pointer-events:none}@keyframes gda{to{transform:translateY(-.45em)}}.upg>div:has(.btn.gd:not(:disabled)){gap:1.5em!important}.gdon button:not(.gd):not(.gk):not(.gdb button){filter:brightness(.45) grayscale(.6);cursor:not-allowed}.btn.qm{padding:.3em .45em!important;min-height:0!important;line-height:1;font-size:1em!important;flex:none!important;width:auto!important}.qmute{position:absolute;left:1.2%;bottom:1.5%;z-index:7}.lvfx{position:absolute;inset:0;z-index:9;pointer-events:none;animation:lvf 1.2s ease-out forwards;background:radial-gradient(circle at 50% 30%,#ffd24a66,transparent 60%)}.lvfx i{position:absolute;top:30%;color:#ffd24a;font-style:normal;font-size:2em;text-shadow:0 0 .4em #fff;animation:lvs 1.6s ease-out both}@keyframes lvf{to{opacity:0}}@keyframes lvs{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-3em) scale(1.3);opacity:0}}.bx.lvup{box-shadow:0 0 0 3px #ffd24a,0 0 1.5em #ffd24a;animation:lvb .5s ease-in-out 3 alternate}@keyframes lvb{to{transform:scale(1.08)}}html.sm .ov.sv{width:94%!important}.ov.sv .it{padding-top:.55em!important;padding-bottom:.55em!important}.ov.sv .it .ico{width:3.1em}.ov.sv .slot{width:3.4em;height:3.2em}.ov.sv .ings{align-self:stretch}html:not(.sm):not(.lp) .ov.sv .slot{width:4.2em;height:3.8em}html:not(.sm):not(.lp) .ov.sv .it{font-size:1em}html:not(.sm):not(.lp) .ov.sv .it .ico{width:3.6em}.btn.big{font-size:1.7em;padding:.35em 1.4em}.tt2 .ch{display:inline-block;animation:tw 1.8s steps(6) infinite}@keyframes tw{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.12em)}40%{transform:translateY(.03em)}}.tdot{display:inline-block;width:.7em;height:.7em;margin:0 .25em;background:#5a3a24;border:2px solid #000}.tdot.on{background:#ffd24a}
 @keyframes bob{50%{transform:translateY(.1em) rotate(-1.5deg)}}
 .pop{animation:pop .5s steps(6)}.res{font-size:2.4em;color:#ffd24a;text-shadow:3px 3px 0 #000;animation:pop .5s steps(6)}
 @keyframes pop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
@@ -79,6 +79,8 @@ html.lp .tbtn{flex-direction:row!important;flex-wrap:wrap;justify-content:center
 html.lp .tbtn .btn{flex:1 1 40%}html.lp .tbtn .btn.big{flex:1 1 100%}
 html.lp .tcol{padding-bottom:2.5%!important}html.lp .tbtn{width:72%;gap:.4em .5em;align-self:center;margin:0}html.lp .tbtn .btn{font-size:.78em!important;padding:.35em .4em!important;margin:0!important}html.lp .tbtn .btn.big{font-size:.9em!important}html.lp .crbot{font-size:.78em!important;padding:.2em .4em!important;text-align:center!important}
 html:not(.sm) .vtog{display:none}
+.tsr{display:flex;gap:.5em;align-items:stretch}html.lp .tsr{display:contents}
+html.lp .ov.hudr>.tman,html.lp .ov.hudr>.tsave,html.lp .ov.hudr>.vtog{order:9;position:static!important;flex:1 1 0!important;width:auto!important;min-width:0!important}html.lp .ov.hudr>.tsave{order:10}html.lp .ov.hudr>.vtog{order:11}
 @media (orientation:portrait) and (max-width:900px){
 html.ll.sm .wrap{--sw:min(100vh,calc(100vw*1.6));position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
 @supports (height:100dvh){html.ll.sm .wrap{--sw:min(100dvh,calc(100vw*1.6))}}
@@ -137,6 +139,12 @@ const D = {
   "霓虹招牌": ["Neon sign", "ネオン看板"],
   "客人來得更頻繁": ["Customers visit more often", "お客さんが頻繁に来る"],
   "小費罐": ["Tip jar", "チップ入れ"],
+  "點唱機": ["Jukebox", "ジュークボックス"],
+  "客人耐心 +15%": ["Customer patience +15%", "お客さんの我慢 +15%"],
+  "集點卡": ["Stamp card", "スタンプカード"],
+  "店鋪升級速度 ×1.25": ["Shop level-up speed ×1.25", "店のレベルアップ速度 ×1.25"],
+  "招財貓": ["Lucky cat", "招き猫"],
+  "收入 ×1.1": ["Income ×1.1", "収入 ×1.1"],
   "收入 ×1.15": ["Income ×1.15", "収入 ×1.15"],
   "店舖升級 Lv": ["Shop Level Up! Lv", "店舗レベルアップ! Lv"],
   " 新菜單:": [" New menu: ", " 新メニュー: "],
@@ -177,12 +185,29 @@ const D = {
   "跳過新手教學": ["Skip tutorial", "チュートリアルをスキップ"],
   "點一下等待中的客人,開始點餐": ["Tap a waiting customer to take their order", "待っているお客さんをタップして注文を受けよう"],
   "等客人坐下後,點一下客人開始點餐": ["When a customer sits down, tap them to take their order", "お客さんが座ったら、タップして注文を受けよう"],
-  "按「下鍋」開始煮麵": ["Press \"Boil\" to start cooking the noodles", "「茹でる」を押して麺を茹で始めよう"],
-  "進度條走進綠色區間時,按「起鍋」!": ["When the bar reaches the green zone, press \"Lift!\"", "ゲージが緑の範囲に入ったら「上げる!」を押そう!"],
+  "點一下「下鍋」開始煮麵(不用按住)": ["Tap \"Boil\" once to start cooking (no need to hold)", "「茹でる」を一回タップして麺を茹で始めよう(長押し不要)"],
+  "進度條走進綠色區間時,點一下「起鍋」!": ["When the bar reaches the green zone, tap \"Lift!\"", "ゲージが緑の範囲に入ったら「上げる!」をタップ!"],
   "照點單把配料放進碗裡,再按「上菜」": ["Add the ordered toppings to the bowl, then press \"Serve\"", "注文どおりにトッピングを入れて「提供する」を押そう"],
   "賺到錢了!按「店舖設備」看看": ["You earned money! Open \"Upgrades\"", "お金を稼いだ!「店の設備」を開いてみよう"],
   "買下「保溫鍋」,讓客人更有耐心": ["Buy the \"Warming pot\" to make customers more patient", "「保温鍋」を買って、お客さんの我慢を長くしよう"],
-  "新手教學完成!記得隨時按「存檔」保存進度": ["Tutorial complete! Remember to press \"Save\" to keep your progress", "チュートリアル完了!「セーブ」で進行状況を保存するのを忘れずに"],
+  "新手教學完成!記得隨時按「存檔」保存進度,玩法和評價標準可以在「員工手冊」複習": ["Tutorial complete! Remember to press \"Save\" to keep your progress. Review how to play and the rating rules in the Staff Handbook", "チュートリアル完了!「セーブ」で進行状況を保存しよう。遊び方と評価基準は「スタッフマニュアル」で確認できます"],
+  "客人等太久,生氣離開了…": ["The customer waited too long and left angry…", "お客さんは待ちくたびれて怒って帰ってしまった…"],
+  "評價標準": ["Rating rules", "評価基準"],
+  "員工手冊": ["Staff Handbook", "スタッフマニュアル"],
+  "接待客人": ["Customers", "接客"],
+  "客人坐下後頭上會出現點單,點一下客人或點單就能開始做他的拉麵。耐心條見底,客人會生氣離開。": ["When a customer sits down, an order appears above their head. Tap the customer or the order to start their ramen. If the patience bar runs out, they leave angry.", "お客さんが座ると頭の上に注文が出ます。お客さんか注文をタップするとラーメン作りが始まります。我慢ゲージがなくなると怒って帰ります。"],
+  "煮麵": ["Cooking", "麺を茹でる"],
+  "點一下「下鍋」開始煮麵,進度條走進綠色區間時點一下「起鍋」,越接近正中央越好。": ["Tap \"Boil\" to start, then tap \"Lift!\" when the bar is in the green zone — the closer to the center, the better.", "「茹でる」をタップして開始し、ゲージが緑の範囲に入ったら「上げる!」をタップ。真ん中に近いほど高評価です。"],
+  "放配料": ["Toppings", "トッピング"],
+  "照點單把配料放進碗裡,照順序放評價更高。放錯了可以點碗裡的配料拿起來。": ["Add the ordered toppings to the bowl; adding them in order scores higher. Tap a topping in the bowl to take it back out.", "注文どおりにトッピングを入れます。順番どおりだと評価が上がります。間違えたら丼の中のトッピングをタップして取り出せます。"],
+  "按「上菜」把拉麵端給客人,評價越好賺越多。": ["Press \"Serve\" to hand over the ramen — better ratings earn more.", "「提供する」でラーメンを出します。評価が高いほど稼げます。"],
+  "升級": ["Upgrades", "アップグレード"],
+  "店舖等級提升會解鎖新配料。在「店舖設備」可以升級配料、購買設備。": ["Raising the shop level unlocks new toppings. Upgrade toppings and buy equipment in \"Upgrades\".", "店のレベルが上がると新しいトッピングが解放されます。「店の設備」でトッピングの強化や設備の購入ができます。"],
+  "按「存檔」保存進度,進度存在瀏覽器裡,換瀏覽器或清除網站資料後會不見。": ["Press \"Save\" to keep your progress. It's stored in your browser and is lost if you switch browsers or clear site data.", "「セーブ」で進行状況を保存します。ブラウザに保存されるため、ブラウザを変えたりサイトデータを消すと失われます。"],
+  "配料全對、照點單順序放,而且起鍋時機很準(接近綠色區間正中央)": ["All toppings correct and in order, and the noodles lifted right at the center of the green zone", "トッピングが全部正しく注文順で、麺を緑の範囲の真ん中で上げた"],
+  "配料全對、沒有多放,而且客人耐心還剩一半以上": ["All toppings correct with no extras, and the customer still has over half their patience", "トッピングが全部正しく余分なし、お客さんの我慢が半分以上残っている"],
+  "配料有缺、放錯或多放,或是客人等太久": ["Missing, wrong or extra toppings, or the customer waited too long", "トッピングの不足・間違い・入れすぎ、またはお客さんを待たせすぎた"],
+  "麵煮壞了,或是配料一個都沒放對": ["Overcooked noodles, or not a single correct topping", "麺を茹ですぎた、またはトッピングが一つも合っていない"],
   "新手教學": ["Tutorial", "チュートリアル"],
   "煮壞了…再按「下鍋」重新煮一次": ["Overcooked… press \"Boil\" to cook again", "失敗…もう一度「茹でる」を押して茹で直そう"],
   "關閉": ["Close", "閉じる"],
@@ -919,7 +944,10 @@ const UPS = [
   { id: "ac", n: "冷氣空調", d: "客人耐心 +20%", cost: 1600, lv: 3 },
   { id: "fast", n: "快速餐具", d: "客人吃得更快", cost: 2800, lv: 4 },
   { id: "sign", n: "霓虹招牌", d: "客人來得更頻繁", cost: 3200, lv: 5 },
-  { id: "tip", n: "小費罐", d: "收入 ×1.15", cost: 4500, lv: 6 }
+  { id: "tip", n: "小費罐", d: "收入 ×1.15", cost: 4500, lv: 6 },
+  { id: "jbox", n: "點唱機", d: "客人耐心 +15%", cost: 5200, lv: 6 },
+  { id: "card", n: "集點卡", d: "店鋪升級速度 ×1.25", cost: 6000, lv: 7 },
+  { id: "cat", n: "招財貓", d: "收入 ×1.1", cost: 8000, lv: 8 }
 ];
 const LV = [0, 6, 16, 32, 56, 90, 140, 210], SY = 149, SXf = (i) => Math.round((i + 0.5) * W / seatN());
 const HAIR = ["#3b2a22", "#6b4a3a", "#1e2a55", "#a06a3a", "#2b2b2b"], SHIRT = ["#2b3a5a", "#c0302c", "#2f7a4a", "#e0b030", "#7a4a9a"];
@@ -1187,7 +1215,9 @@ function checkLv() {
   if (l > G.lvShown) {
     G.lvShown = l;
     const nw = ITEMS.filter((i) => i.lv === l).map((i) => i.n).join("、");
-    G.banner = { t: 0, tx: "店舖升級 Lv" + l + "!" + (nw ? " 新菜單:" + nw : "") };
+    G.banner = { t: 0, tx: "店舖升級 Lv" + l + "!" + (nw ? " 新菜單:" + nw : ""), lv: 1 };
+    G.calm = 3;
+    G.spawnT = Math.max(G.spawnT, 3);
   }
 }
 function serve() {
@@ -1208,10 +1238,10 @@ function serve() {
   const exact = full && G.bowl.length === c.order.length && G.bowl.every((b, i) => b === c.order[i]);
   const tier = m === 0 || q === "bad" ? 0 : exact && (G.acc || 0) >= 0.9 ? 3 : full && r > 0.5 ? 2 : 1;
   const sat = [35, 70, 95, 100][tier];
-  const SP = spOf(c), rev = Math.round(val * (G.ups.broth ? 1.2 : 1) * (G.ups.tip ? 1.15 : 1) * (1 + sat / 200) * (SP ? c.fx ? SP.mm : 2 : 1));
+  const SP = spOf(c), rev = Math.round(val * (G.ups.broth ? 1.2 : 1) * (G.ups.tip ? 1.15 : 1) * (G.ups.cat ? 1.1 : 1) * (1 + sat / 200) * (SP ? c.fx ? SP.mm : 2 : 1));
   G.money += rev;
   G.sales += rev;
-  G.fame += sat / 25 * (G.ups.lamp ? 1.5 : 1) * (SP ? c.fx ? SP.fm : 2 : 1);
+  G.fame += sat / 25 * (G.ups.lamp ? 1.5 : 1) * (G.ups.card ? 1.25 : 1) * (SP ? c.fx ? SP.fm : 2 : 1);
   G.rep = Math.max(1, Math.min(5, G.rep * 0.85 + (1 + sat / 25) * 0.15));
   G.served++;
   c.state = "eat";
@@ -1232,7 +1262,7 @@ function leave(c) {
 function spawn() {
   const s = Array.from({ length: seatN() }, (_, i) => i).find((i) => !G.cust.some((c) => c.seat === i && c.state !== "leave"));
   if (s == null) return;
-  const u = unl(), L = lvl(), n = G.demo ? 2 + (rnd() * 2 | 0) : L >= 10 ? 1 + (rnd() * 5 | 0) : L >= 7 ? 1 + (rnd() * 4 | 0) : 1 + (rnd() < 0.5 ? 1 : 0) + (L >= 3 && rnd() < 0.4 ? 1 : 0), max = 30 * (G.ups.warm ? 1.25 : 1) * (G.ups.ac ? 1.2 : 1) * (1 + (G.rep - 3) * 0.05);
+  const u = unl(), L = lvl(), n = G.demo ? 2 + (rnd() * 2 | 0) : L >= 10 ? 1 + (rnd() * 5 | 0) : L >= 7 ? 1 + (rnd() * 4 | 0) : 1 + (rnd() < 0.5 ? 1 : 0) + (L >= 3 && rnd() < 0.4 ? 1 : 0), max = 30 * (G.ups.warm ? 1.25 : 1) * (G.ups.ac ? 1.2 : 1) * (G.ups.jbox ? 1.15 : 1) * (1 + (G.rep - 3) * 0.05);
   let spi = null;
   const fx = u.length >= ITEMS.length;
   if (G.demo) {
@@ -1370,6 +1400,7 @@ function update(dt) {
   if (G.banner) G.banner.t += dt;
   if (G.scene !== "shop" || G.paused) return;
   G.hint0 = Math.max(0, G.hint0 - dt);
+  G.calm = Math.max(0, (G.calm || 0) - dt);
   G.idle = G.serving ? 0 : G.idle + dt;
   if (G.demo) {
     G.demo.t += dt;
@@ -1414,12 +1445,15 @@ function update(dt) {
     } else if (c.state === "wait") {
       const sx = SXf(c.seat);
       if (Math.abs(sx - c.x) > 0.5) c.x += Math.sign(sx - c.x) * Math.min(Math.abs(sx - c.x), 50 * dt);
-      if (!G.demoShop && !G.guide && !(G.demo && G.demo.k >= 3)) c.pat -= dt;
+      if (!G.demoShop && !G.guide && !G.calm && !(G.demo && G.demo.k >= 3)) c.pat -= dt;
       if (c.pat <= 0) {
         G.rep = Math.max(1, G.rep - 0.3);
         G.fame = Math.max(0, G.fame - 1);
         G.floats.push({ x: c.x, y: c.y - 32, t: 0, tx: "怒!", c: "#ff5040" });
-        if (G.serving === c) cancel();
+        if (G.serving === c) {
+          cancel();
+          G.banner = { t: 0, tx: "客人等太久,生氣離開了…" };
+        }
         leave(c);
       }
     } else if (c.state === "eat") {
@@ -1888,6 +1922,7 @@ function snap() {
     demo: G.demo ? Math.max(0, 30 - Math.floor(G.demo.t)) : null,
     res: G.res && G.res.t < 2.4 ? G.res : null,
     banner: G.banner && G.banner.t < 3.5 ? G.banner.tx : null,
+    lvup: !!(G.banner && G.banner.lv && G.banner.t < 3.5),
     wait: G.cust.some((c) => c.state === "wait"),
     // 點餐提示:開店前 5 秒,或閒置 30 秒以上
     hint: !G.guide && (G.hint0 > 0 || G.idle >= 30),
@@ -1986,14 +2021,14 @@ const fmtT = (t) => {
 };
 const Ico = ({ id }) => h("img", { className: "ico", src: ICON[id], loading: "lazy", decoding: "async", draggable: false, alt: IT[id].n });
 function App() {
-  const [view, setView] = useState(() => document.documentElement.classList.contains("lp") ? "p" : "l"), [s, setS] = useState(snap()), [open, setOpen] = useState(false), [sv, setSv] = useState(null), [saves, setSaves] = useState(() => getSaves()), [pz, setPz] = useState(false), [mu, setMu] = useState(0), [lg, setLg] = useState(0), [st, setSt] = useState(false), [cr, setCr] = useState(false), [au, setAu] = useState(() => getAuto()), [fz, setFz] = useState(() => Math.min(1.25, +LSg("jnr_fz", 1) || 1)), [nt, setNt] = useState(true), [ai, setAi] = useState(false), [fin, setFin] = useState(false), cv = useRef();
+  const [view, setView] = useState(() => document.documentElement.classList.contains("lp") ? "p" : "l"), [s, setS] = useState(snap()), [open, setOpen] = useState(false), [sv, setSv] = useState(null), [saves, setSaves] = useState(() => getSaves()), [pz, setPz] = useState(false), [mu, setMu] = useState(0), [lg, setLg] = useState(0), [st, setSt] = useState(false), [cr, setCr] = useState(false), [au, setAu] = useState(() => getAuto()), [fz, setFz] = useState(() => Math.min(1.25, +LSg("jnr_fz", 1) || 1)), [nt, setNt] = useState(true), [ai, setAi] = useState(false), [fin, setFin] = useState(false), [mn, setMn] = useState(false), cv = useRef();
   useEffect(() => {
-    G.paused = open || pz || sv != null || st || cr || nt || ai || fin;
-  }, [open, pz, sv, st, cr, nt, ai, fin]);
+    G.paused = open || pz || sv != null || st || cr || nt || ai || fin || mn;
+  }, [open, pz, sv, st, cr, nt, ai, fin, mn]);
   // 最上層的彈窗:背景設 inert、開啟時移入焦點、關閉時還原焦點、Esc 關閉
-  const top = st ? "st" : ai ? "ai" : cr ? "cr" : fin ? "fin" : nt ? "nt" : sv ? "sv" : open ? "open" : pz ? "pz" : null;
+  const top = st ? "st" : ai ? "ai" : cr ? "cr" : fin ? "fin" : mn ? "mn" : nt ? "nt" : sv ? "sv" : open ? "open" : pz ? "pz" : null;
   const esc = useRef(null), fst = useRef([]), kbd = useRef(false), ptop = useRef(null);
-  esc.current = { st: () => setSt(false), cr: () => setCr(false), sv: () => setSv(null), ai: () => setAi(false), fin: () => setFin(false), nt: () => setNt(false), open: () => setOpen(false), pz: () => setPz(false) }[top] || null;
+  esc.current = { st: () => setSt(false), cr: () => setCr(false), sv: () => setSv(null), ai: () => setAi(false), fin: () => setFin(false), nt: () => setNt(false), mn: () => setMn(false), open: () => setOpen(false), pz: () => setPz(false) }[top] || null;
   useEffect(() => {
     const k = (e) => {
       kbd.current = true;
@@ -2098,8 +2133,10 @@ function App() {
     } else if (!G.serving && !G.paused) {
       const c = G.cust.find((c2) => {
         if (c2.state !== "wait") return false;
-        const sp = custOf(c2), hw = (sp ? sp.w : 48) / 2, hh = sp ? sp.h : 66;
-        return Math.abs(x - c2.x) < hw && y > c2.y - hh - 2 && y < c2.y + 4;
+        const sp = custOf(c2), hw = (sp ? sp.w : 48) / 2, hh = sp ? sp.h : 66, n = c2.order.length, rows = n >= 4 ? 2 : 1, bw = (n === 4 ? 2 : n === 5 ? 3 : n) * 13 + 3;
+        // 頭上的點單泡泡也算點到客人
+        const bt = c2.y - hh - 16 - (rows - 1) * 13 - 4;
+        return Math.abs(x - c2.x) < Math.max(hw, bw / 2 + 2) && y > bt && y < c2.y + 4;
       });
       if (c) openServe(c);
     }
@@ -2143,6 +2180,22 @@ function App() {
   const ntPanel = () => modal("nt", "開發者的話", () => setNt(false), [mP("謝謝你來玩《潔諾拉麵食堂》！", 1), mP("目前遊戲還在 Demo 階段", 2), mP("這款遊戲是一人製作，製作會比較慢 QQ", 3), mP("遊玩後歡迎點主頁右下角的「意見回饋」按鈕", 4), mP("告訴我你的想法，幫助我把遊戲做得更完整！", 5), mBtns(h("button", { key: "ok", className: "btn", onClick: () => setNt(false) }, "確定"))]);
   const aiPanel = () => modal("ai", "作者資訊", () => setAi(false), [h("div", { key: "an", style: { fontSize: "1.1em" } }, AUTH.name), AUTH.title && h("div", { key: "at", style: { color: "#cfa98a" } }, AUTH.title), h("div", { key: "al", style: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: ".35em" } }, ...AUTH.links.map(([t, u], i) => CR_LINK(t, u, "k" + i))), mBtns(h("button", { key: "c", className: "btn", onClick: () => setAi(false) }, "關閉"))], 62);
   const finPanel = () => modal("fin", "感謝您的遊玩!", () => setFin(false), [mP("目前您已解鎖遊戲所有功能~", 1), mP("接下來您可以保留進度,繼續遊玩無盡模式。", 2), mP("敬請期待完整版,可以在各平台關注【潔諾】來關注更多開發進度!", 3), mP("有任何美術繪製委託也歡迎來諮詢(偷偷打廣告)", 4), mBtns(h("button", { key: "a", className: "btn g", onClick: () => setAi(true) }, "作者資訊"), h("button", { key: "c", className: "btn", onClick: () => setFin(false) }, "繼續遊玩"))]);
+  // 像素喇叭圖示(靜音時打叉)
+  const SPK = (m) => h0("svg", { viewBox: "0 0 10 8", width: "1.25em", height: "1em", shapeRendering: "crispEdges", "aria-hidden": true, style: { display: "block", fill: "currentColor" } }, ...[[0, 3, 2, 2], [2, 2, 1, 4], [3, 1, 1, 6], [4, 0, 1, 8], ...m ? [[6, 2, 1, 1], [9, 2, 1, 1], [7, 3, 2, 2], [6, 5, 1, 1], [9, 5, 1, 1]] : [[6, 3, 1, 2], [7, 1, 1, 1], [8, 2, 1, 4], [7, 6, 1, 1]]].map(([x, y, w, hh], i) => h0("rect", { key: i, x, y, width: w, height: hh })));
+  const muteBtn = (cls, style) => {
+    const m = AU.mb && AU.ms;
+    return h("button", { key: "qm", className: cls, style, "aria-label": T(m ? "取消靜音" : "靜音"), "aria-pressed": m, title: T(m ? "取消靜音" : "靜音"), onClick: () => {
+      setMute("b", !m);
+      setMute("s", !m);
+      setMu((x) => x + 1);
+    } }, SPK(m));
+  };
+  const mnPanel = () => modal("mn", "員工手冊", () => setMn(false), [
+    ...[["接待客人", "客人坐下後頭上會出現點單,點一下客人或點單就能開始做他的拉麵。耐心條見底,客人會生氣離開。"], ["煮麵", "點一下「下鍋」開始煮麵,進度條走進綠色區間時點一下「起鍋」,越接近正中央越好。"], ["放配料", "照點單把配料放進碗裡,照順序放評價更高。放錯了可以點碗裡的配料拿起來。"], ["上菜", "按「上菜」把拉麵端給客人,評價越好賺越多。"], ["升級", "店舖等級提升會解鎖新配料。在「店舖設備」可以升級配料、購買設備。"], ["存檔", "按「存檔」保存進度,進度存在瀏覽器裡,換瀏覽器或清除網站資料後會不見。"]].map(([a, b]) => h("div", { key: a }, h("span", { style: { color: "#ffd24a" } }, a), h("span", { style: { color: "#fff6dc" } }, " — " + T(b)))),
+    h("div", { key: "rt", style: { color: "#ffd24a", fontSize: "1.1em", borderBottom: "2px solid #6b3a22", marginTop: ".4em" } }, "評價標準"),
+    ...[["非常完美", "配料全對、照點單順序放,而且起鍋時機很準(接近綠色區間正中央)"], ["完美", "配料全對、沒有多放,而且客人耐心還剩一半以上"], ["普通", "配料有缺、放錯或多放,或是客人等太久"], ["差強人意", "麵煮壞了,或是配料一個都沒放對"]].map(([a, b]) => h("div", { key: "r" + a }, h("span", { style: { color: "#ffd24a" } }, a), h("span", { style: { color: "#cfa98a", fontSize: ".92em" } }, " — " + T(b)))),
+    mBtns(h("button", { key: "c", className: "btn", onClick: () => setMn(false) }, "關閉"))
+  ]);
   const crPanel = () => h(
     "div",
     { ...dlg("cr", "素材使用"), style: { position: "absolute", inset: 0, zIndex: 60, background: "rgba(0,0,0,.8)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "auto" }, onClick: () => setCr(false) },
@@ -2198,8 +2251,10 @@ function App() {
     "div",
     { className: s.gd && s.scene === "shop" ? "wrap gdon" : "wrap" },
     h("canvas", { ref: cv, width: W * 2, height: H * 2, onClick, onMouseMove: onMove, role: "img", "aria-label": T("店內畫面"), "aria-hidden": s.scene !== "shop" }),
+    s.scene === "shop" && muteBtn("btn g qm qmute gk", s.order ? { top: "1.5%", bottom: "auto" } : null),
     cr && crPanel(),
     nt && ntPanel(),
+    mn && mnPanel(),
     fin && finPanel(),
     ai && aiPanel(),
     st && stPanel(),
@@ -2229,7 +2284,7 @@ function App() {
           G.dm = 5e3;
           G.spawnT = 0.1;
           G.scene = "shop";
-        }) }, "▶ 教學影片"), h("button", { className: "btn g", onClick: () => setSt(true) }, "設定"), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("div", { className: "crbot" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbb"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用")))
+        }) }, "▶ 教學影片"), h("div", { className: "tsr" }, h("button", { className: "btn g", onClick: () => setSt(true) }, "設定"), muteBtn("btn g qm")), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("div", { className: "crbot" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbb"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用")))
       )
     ),
     s.scene === "shop" && !s.order && h("div", { className: "ov", style: { top: "2%", left: "1.5%" } }, h("div", { className: "bx mny" }, h("div", { style: { color: "#ffd24a", fontSize: "1.5em" } }, "¥ " + s.money))),
@@ -2243,11 +2298,12 @@ function App() {
         if (G.guide && !G.ups.warm) setTimeout(() => document.getElementById("up-warm")?.scrollIntoView({ block: "center" }), 60);
       } }, "店舖設備"),
       !s.demo && h("div", { className: "brk" }),
-      !s.demo && h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"),
+      !s.demo && view === "p" && h("button", { className: "btn g vtog", onClick: tgView }, "切換橫式"),
       !s.demo && !s.order && h("button", { className: "btn g tsave", onClick: () => {
         setSaves(getSaves());
         setSv("save");
       } }, "存檔"),
+      !s.demo && !s.order && view === "p" && h("button", { className: "btn g tman", onClick: () => setMn(true) }, "員工手冊"),
       !s.demo && !s.order && h("button", { className: "btn g tset", onClick: () => setSt(true) }, "設定"),
       !s.demo && !s.order && h("button", { className: "btn tleave", onClick: () => ldGo(() => {
         if (G.serving) cancel();
@@ -2256,12 +2312,13 @@ function App() {
         setScene("street");
       }) }, "離開")
     ),
+    s.scene === "shop" && view === "l" && !s.demo && !s.order && h("div", { className: "ov", style: { right: "1.5%", bottom: "2%", gap: ".5em" } }, h("button", { className: "btn g vtog", onClick: tgView }, "切換直式"), h("button", { className: "btn g", onClick: () => setMn(true) }, "員工手冊")),
     s.demo != null && h("div", { className: "ov hint dm", style: s.order || s.dshop ? { top: "1%", left: 0, right: 0, justifyContent: "center", zIndex: 30 } : { bottom: "3%", left: 0, right: 0, justifyContent: "center" } }, h("div", { className: "bx blink" }, "DEMO 自動演示中 · " + s.demo + "s"), h("button", { className: "btn tb", onClick: () => ldGo(() => {
       G = mk();
     }) }, "退出")),
     s.gd > 0 && s.scene === "shop" && (() => {
       const g = s.ups.warm ? 7 : s.sd ? open ? 6 : 5 : !s.order ? 1 : s.noodle ? 4 : s.cook == null ? 2 : 3;
-      const tx = ["", s.wait ? "點一下等待中的客人,開始點餐" : "等客人坐下後,點一下客人開始點餐", s.rd ? "煮壞了…再按「下鍋」重新煮一次" : "按「下鍋」開始煮麵", "進度條走進綠色區間時,按「起鍋」!", "照點單把配料放進碗裡,再按「上菜」", "賺到錢了!按「店舖設備」看看", "買下「保溫鍋」,讓客人更有耐心", "新手教學完成!記得隨時按「存檔」保存進度"][g];
+      const tx = ["", s.wait ? "點一下等待中的客人,開始點餐" : "等客人坐下後,點一下客人開始點餐", s.rd ? "煮壞了…再按「下鍋」重新煮一次" : "點一下「下鍋」開始煮麵(不用按住)", "進度條走進綠色區間時,點一下「起鍋」!", "照點單把配料放進碗裡,再按「上菜」", "賺到錢了!按「店舖設備」看看", "買下「保溫鍋」,讓客人更有耐心", "新手教學完成!記得隨時按「存檔」保存進度,玩法和評價標準可以在「員工手冊」複習"][g];
       const end = () => {
         G.guide = 0;
         G.hint0 = 0;
@@ -2274,7 +2331,7 @@ function App() {
         h("div", { style: { display: "flex", justifyContent: "flex-end" } }, g < 7 ? h("button", { className: "btn tb", style: { background: "#555" }, onClick: end }, "跳過新手教學") : h("button", { className: "btn g tb gd", onClick: end }, "開始營業"))
       ));
     })(),
-    s.scene === "shop" && !s.order && !s.demo && s.hint && h("div", { className: "ov hint", style: { bottom: "3%", left: 0, right: 0, justifyContent: "center" } }, h("div", { className: "bx blink" }, "點擊等待中的客人開始點餐")),
+    s.scene === "shop" && !s.order && !s.demo && h("div", { className: "ov hint", "aria-hidden": !s.hint, style: { bottom: "3%", left: 0, right: 0, justifyContent: "center", visibility: s.hint ? "visible" : "hidden" } }, h("div", { className: "bx blink" }, "點擊等待中的客人開始點餐")),
     s.order && h(
       "div",
       { className: "ov bx sv", style: { bottom: "2%", left: "50%", transform: "translateX(-50%)", flexDirection: "column", alignItems: "center", width: "78%" } },
@@ -2284,10 +2341,25 @@ function App() {
         { className: "crow", style: { display: "flex", gap: ".6em", alignItems: "center" } },
         !s.noodle && h("span", { style: { color: "#ffd24a" } }, "① 煮麵:"),
         s.noodle ? h("div", { className: "rsl", style: { textAlign: "center", color: s.noodle === "bad" ? "#ff9a7a" : "#8fe068" } }, s.noodle === "perfect" ? "完美彈牙!" : s.noodle === "ok" ? "還可以" : "煮壞了…") : h("div", { className: "bar", role: "progressbar", "aria-label": T("煮麵進度"), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(Math.min(1, s.cook || 0) * 100), "aria-valuetext": Math.round(Math.min(1, s.cook || 0) * 100) + "%, " + T("完美區間") + " " + Math.round(s.zs * 100) + "–" + Math.round((s.zs + 0.22) * 100) + "%", style: { width: "16em", position: "relative" } }, h("i", { style: { width: Math.min(100, (s.cook || 0) * 100) + "%", background: "#e8c070" } }), h("b", { style: { position: "absolute", left: s.zs * 100 + "%", top: 0, bottom: 0, width: "22%", border: "2px solid #5fd35f", pointerEvents: "none" } })),
-        s.noodle ? h("span", { className: "btn st2", style: { background: "transparent", borderColor: "transparent", boxShadow: "none", color: "#ffd24a", pointerEvents: "none", textAlign: "center", minWidth: "5.5em" } }, "② 放配料") : s.cook == null ? h("button", { className: "btn" + (s.gd ? " gd" : ""), onClick: startCook }, "下鍋") : h("button", { className: "btn g" + (s.gd ? " gd" : ""), onClick: takeNoodle }, "起鍋!"),
+        s.noodle ? h("span", { className: "btn st2", style: { background: "transparent", borderColor: "transparent", boxShadow: "none", color: "#ffd24a", pointerEvents: "none", textAlign: "center", minWidth: "5.5em" } }, "② 放配料") : s.cook == null ? h("button", { className: "btn" + (s.gd ? " gd" : ""), onPointerDown: (e) => {
+          if (e.button === 0) startCook();
+        }, onClick: (e) => {
+          if (!e.detail) startCook();
+        } }, "下鍋") : h("button", { className: "btn g" + (s.gd ? " gd" : ""), onPointerDown: (e) => {
+          if (e.button === 0) takeNoodle();
+        }, onClick: (e) => {
+          if (!e.detail) takeNoodle();
+        } }, "起鍋!"),
         !s.noodle && h("span", { className: "btn st2 ph", "aria-hidden": true }, "② 放配料")
       ),
-      h("div", { className: "ings", style: { display: "flex", gap: ".4em", flexWrap: "nowrap", justifyContent: "center", opacity: s.noodle ? 1 : 0.35, pointerEvents: s.noodle ? "auto" : "none" } }, un.map((id) => h("button", { key: id, className: s.gd ? "it gk" : "it", disabled: !s.noodle, onClick: () => pick(id) }, h(Ico, { id }), IT[id].n))),
+      h("div", { className: "ings", style: { display: "flex", gap: ".4em", flexWrap: "nowrap", justifyContent: "center", opacity: s.noodle ? 1 : 0.35, pointerEvents: s.noodle ? "auto" : "none" } }, un.map((id) => h("button", { key: id, className: s.gd ? "it gk" : "it", disabled: !s.noodle, onPointerDown: (e) => {
+          if (e.button === 0) {
+            e.preventDefault();
+            pick(id);
+          }
+        }, onClick: (e) => {
+          if (!e.detail) pick(id);
+        } }, h(Ico, { id }), IT[id].n))),
       h(
         "div",
         { style: { display: "flex", gap: ".4em", alignItems: "center" } },
@@ -2299,7 +2371,8 @@ function App() {
       )
     ),
     h("div", { role: "status", "aria-live": "polite", style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" } }, s.banner ? T(s.banner) : s.res ? T(s.res.note) + " +¥" + s.res.rev : s.noodle ? T(s.noodle === "perfect" ? "完美彈牙!" : s.noodle === "ok" ? "還可以" : "煮壞了…") : ""),
-    s.banner && h("div", { className: "ov bn", style: { top: "22%", left: 0, right: 0, justifyContent: "center" } }, h("div", { className: "bx pop", style: { fontSize: "1.6em", color: "#ffd24a" } }, s.banner)),
+    s.lvup && h("div", { className: "lvfx", "aria-hidden": true }, ..."✦✧✦✧✦✧✦✧".split("").map((c, i) => h("i", { key: i, style: { left: 8 + i * 12 + "%", animationDelay: i * 0.12 + "s" } }, c))),
+    s.banner && h("div", { className: "ov bn", style: { top: "22%", left: 0, right: 0, justifyContent: "center" } }, h("div", { className: "bx pop" + (s.lvup ? " lvup" : ""), style: { fontSize: "1.6em", color: "#ffd24a" } }, s.banner)),
     sv && h("div", { ...dlg("sv", sv === "save" ? "存檔" : "繼續遊戲"), className: "ov", style: { inset: 0, background: "#000c", alignItems: "center", justifyContent: "center", zIndex: 20 } }, h(
       "div",
       { className: "bx", style: { width: "60%", borderColor: "#ffd24a", display: "flex", flexDirection: "column", gap: ".6em", padding: "1em 1.4em" } },
