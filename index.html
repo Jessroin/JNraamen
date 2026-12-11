@@ -215,7 +215,7 @@ const D = {
   "進度條走進客人指定硬度的那一段(白框)時,點一下「起鍋」!": ["When the bar reaches the section for the requested firmness (white frame), tap \"Lift!\"", "ゲージが指定の硬さの範囲(白枠)に入ったら「上げる!」をタップ!"],
   "硬度不對…客人要": ["Wrong firmness… they wanted ", "硬さが違う…注文は"],
   "麵的硬度": ["Noodle firmness", "麺の硬さ"],
-  "普通和挑戰難度下,煮麵條分成硬麵、適中、軟麵三段。每位客人都會指定麵的硬度,要在那一段起鍋。硬度不對最多只能拿到「普通」。": ["On Normal and Challenge, the cooking bar is split into Firm, Medium and Soft. Every customer asks for a firmness — lift the noodles in that section. Wrong firmness caps the rating at \"Okay\".", "ふつう・チャレンジでは、茹でゲージが「かため・ふつう・やわらか」の3つに分かれます。お客さんは全員麺の硬さを指定します。その範囲で麺を上げましょう。硬さが違うと評価は最高「ふつう」になります。"],
+  "普通和挑戰難度下,煮麵條分成硬麵、適中、軟麵三段。每位客人都會指定麵的硬度,要在那一段起鍋。硬度不對最多只能拿到「普通」。休閒難度沒有硬度要求,麵煮熟就可以。": ["On Normal and Challenge, the cooking bar is split into Firm, Medium and Soft. Every customer asks for a firmness — stop the noodles in that section. The wrong firmness scores at most \"Okay\". Casual has no firmness requests; noodles just need to be cooked.", "ふつうとチャレンジでは、茹でゲージがかため・ふつう・やわらかの 3 つに分かれる。お客さんは全員麺の硬さを指定するので、その区間で引き上げよう。硬さが違うと評価は最高でも「ふつう」。カジュアルには硬さの指定がなく、茹で上がればOK。"],
   "取消": ["Cancel", "キャンセル"],
   "麵煮壞了或硬度不對,可以按「重煮」重新煮一次,但客人的耐心會繼續減少。": ["If the noodles are ruined or the firmness is wrong, press \"Recook\" to boil them again — but the customer's patience keeps dropping.", "麺を失敗したり硬さが違ったら「茹で直す」でもう一度茹でられます。ただしお客さんの我慢は減り続けます。"],
   "連擊": ["Combo", "コンボ"],
@@ -1111,8 +1111,10 @@ const zoomOut = () => {
 // 麵的硬度(普通、挑戰難度):綠色區間分三段
 const FN = ["硬麵", "適中", "軟麵"], FC = ["#f0d040", "#5fd35f", "#5fb8f0"];
 // 分段時判定區佔煮麵條 3/4,適中最寬:各段起點 0 / 0.22 / 0.53
-const FB = [0, 0.22, 0.53, 0.75];
-const zw = () => segOn() ? 0.75 : 0.22;
+// 三段硬度的分界(普通全長 0.75;挑戰整體縮窄,比例不變)
+const FB0 = [0, 0.22, 0.53, 0.75];
+const fb = () => FB0.map((v) => v * zw() / 0.75);
+const zw = () => segOn() ? (G.diff === 2 ? 0.6 : 0.75) : 0.22;
 const segOn = () => (G.diff ?? 1) >= 1 && !G.demo;
 // 分段時判定區固定置中
 const newZs = () => segOn() ? (1 - zw()) / 2 : 0.2 + rnd() * 0.54;
@@ -1300,7 +1302,7 @@ function takeNoodle() {
   G.acc = Math.max(0, 1 - Math.abs(p - (z + w / 2)) / 0.4);
   G.fk = null;
   if (segOn() && G.noodle === "perfect") {
-    const k = p - z < FB[1] ? 0 : p - z < FB[2] ? 1 : 2, fm = G.serving && G.serving.fm;
+    const B = fb(), k = p - z < B[1] ? 0 : p - z < B[2] ? 1 : 2, fm = G.serving && G.serving.fm;
     G.fk = k;
     if (fm == null || k === fm) G.acc = 1;
     else {
@@ -1495,7 +1497,9 @@ function spawn() {
     spi,
     fm: segOn() ? G.guide ? 1 : (() => {
       const x = rnd();
-      return x < 0.6 ? 1 : x < 0.8 ? 0 : 2;
+      // 挑戰:硬麵、軟麵的客人比較多
+      const m = G.diff === 2 ? 0.4 : 0.6;
+      return x < m ? 1 : x < m + (1 - m) / 2 ? 0 : 2;
     })() : null,
     fx: spi != null && fx,
     spr: rnd(),
@@ -2491,7 +2495,7 @@ function App() {
     } }, SPK(m));
   };
   const mnPanel = () => modal("mn", "員工手冊", () => setMn(false), [
-    ...[["接待客人", "客人坐下後頭上會出現點單,點一下客人或點單就能開始做他的拉麵。耐心條見底,客人會生氣離開。"], ["煮麵", "點一下「下鍋」開始煮麵,進度條走進綠色區間時點一下「起鍋」,越接近正中央越好。"], ["重煮", "麵煮壞了或硬度不對,可以按「重煮」重新煮一次,但客人的耐心會繼續減少。"], ["生命值", "普通難度有 5 顆愛心、挑戰難度有 3 顆。客人等太久生氣離開會少一顆,全部用完就會被開除,這局結束並顯示結算。休閒難度不會被開除。"], ["麵的硬度", "普通和挑戰難度下,煮麵條分成硬麵、適中、軟麵三段。每位客人都會指定麵的硬度,要在那一段起鍋。硬度不對最多只能拿到「普通」。"], ["放配料", "照點單把配料放進碗裡,照順序放評價更高。放錯了可以點碗裡的配料拿起來。"], ["上菜", "按「上菜」把拉麵端給客人,評價越好賺越多。"], ["完美連擊", "連續做出「完美」或「非常完美」會累積連擊。連擊 ×3「好手」收入 +10%、×5「達人」+20%、×10「拉麵之神」+30%。做出普通以下或有客人生氣離開,連擊就會歸零。"], ["升級", "店舖等級提升會解鎖新配料。在「店舖設備」可以升級配料、購買設備。"], ["存檔", "按「存檔」保存進度,進度存在瀏覽器裡,換瀏覽器或清除網站資料後會不見。"]].map(([a, b]) => h("div", { key: a }, h("span", { style: { color: "#ffd24a" } }, a), h("span", { style: { color: "#fff6dc" } }, " — " + T(b)))),
+    ...[["接待客人", "客人坐下後頭上會出現點單,點一下客人或點單就能開始做他的拉麵。耐心條見底,客人會生氣離開。"], ["煮麵", "點一下「下鍋」開始煮麵,進度條走進綠色區間時點一下「起鍋」,越接近正中央越好。"], ["重煮", "麵煮壞了或硬度不對,可以按「重煮」重新煮一次,但客人的耐心會繼續減少。"], ["生命值", "普通難度有 5 顆愛心、挑戰難度有 3 顆。客人等太久生氣離開會少一顆,全部用完就會被開除,這局結束並顯示結算。休閒難度不會被開除。"], ["麵的硬度", "普通和挑戰難度下,煮麵條分成硬麵、適中、軟麵三段。每位客人都會指定麵的硬度,要在那一段起鍋。硬度不對最多只能拿到「普通」。休閒難度沒有硬度要求,麵煮熟就可以。"], ["放配料", "照點單把配料放進碗裡,照順序放評價更高。放錯了可以點碗裡的配料拿起來。"], ["上菜", "按「上菜」把拉麵端給客人,評價越好賺越多。"], ["完美連擊", "連續做出「完美」或「非常完美」會累積連擊。連擊 ×3「好手」收入 +10%、×5「達人」+20%、×10「拉麵之神」+30%。做出普通以下或有客人生氣離開,連擊就會歸零。"], ["升級", "店舖等級提升會解鎖新配料。在「店舖設備」可以升級配料、購買設備。"], ["存檔", "按「存檔」保存進度,進度存在瀏覽器裡,換瀏覽器或清除網站資料後會不見。"]].map(([a, b]) => h("div", { key: a }, h("span", { style: { color: "#ffd24a" } }, a), h("span", { style: { color: "#fff6dc" } }, " — " + T(b)))),
     h("div", { key: "rt", style: { color: "#ffd24a", fontSize: "1.1em", borderBottom: "2px solid #6b3a22", marginTop: ".4em" } }, "評價標準"),
     ...[["非常完美", "配料全對、照點單順序放,而且起鍋時機很準(接近綠色區間正中央)"], ["完美", "配料全對、沒有多放,而且客人耐心還剩一半以上"], ["普通", "配料有缺、放錯或多放,或是客人等太久"], ["差強人意", "麵煮壞了,或是配料一個都沒放對"]].map(([a, b]) => h("div", { key: "r" + a }, h("span", { style: { color: "#ffd24a" } }, a), h("span", { style: { color: "#cfa98a", fontSize: ".92em" } }, " — " + T(b)))),
     mBtns(h("button", { key: "c", className: "btn", onClick: () => setMn(false) }, "關閉"))
@@ -2693,7 +2697,7 @@ function App() {
         "div",
         { className: "crow", style: { display: "flex", gap: ".6em", alignItems: "center" } },
         !s.noodle && h("span", { style: { color: "#ffd24a" } }, "① 煮麵:"),
-        s.noodle ? h("div", { className: "rsl", style: { textAlign: "center", color: s.noodle === "bad" ? "#ff9a7a" : "#8fe068" } }, s.fw ? T("硬度不對…客人要") + T(FN[s.fm]) : T(s.noodle === "perfect" ? "完美彈牙!" : s.noodle === "ok" ? "還可以" : s.nb ? "麵爛掉了…" : "麵還沒熟…"), (s.noodle === "bad" || s.fw) && !s.gd && h("div", null, h("button", { className: "btn rck", onClick: recook }, "重煮"))) : h("div", { className: "bar", role: "progressbar", "aria-label": T("煮麵進度"), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(Math.min(1, s.cook || 0) * 100), "aria-valuetext": Math.round(Math.min(1, s.cook || 0) * 100) + "%, " + T("完美區間") + " " + Math.round(s.zs * 100) + "–" + Math.round((s.zs + s.zw) * 100) + "%", style: { width: "16em", position: "relative" } }, h("i", { style: { width: Math.min(100, (s.cook || 0) * 100) + "%", background: "#e8c070" } }), ...s.seg ? [0, 1, 2].map((k) => h("b", { key: k, style: { position: "absolute", left: (s.zs + FB[k]) * 100 + "%", top: 0, bottom: 0, width: (FB[k + 1] - FB[k]) * 100 + "%", background: FC[k] + "66", border: "2px solid " + FC[k], outline: s.fm === k ? "2px solid #fff" : "none", zIndex: s.fm === k ? 1 : 0, pointerEvents: "none" } })) : [h("b", { key: "z", style: { position: "absolute", left: s.zs * 100 + "%", top: 0, bottom: 0, width: "22%", border: "2px solid #5fd35f", pointerEvents: "none" } })]),
+        s.noodle ? h("div", { className: "rsl", style: { textAlign: "center", color: s.noodle === "bad" ? "#ff9a7a" : "#8fe068" } }, s.fw ? T("硬度不對…客人要") + T(FN[s.fm]) : T(s.noodle === "perfect" ? "完美彈牙!" : s.noodle === "ok" ? "還可以" : s.nb ? "麵爛掉了…" : "麵還沒熟…"), (s.noodle === "bad" || s.fw) && !s.gd && h("div", null, h("button", { className: "btn rck", onClick: recook }, "重煮"))) : h("div", { className: "bar", role: "progressbar", "aria-label": T("煮麵進度"), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(Math.min(1, s.cook || 0) * 100), "aria-valuetext": Math.round(Math.min(1, s.cook || 0) * 100) + "%, " + T("完美區間") + " " + Math.round(s.zs * 100) + "–" + Math.round((s.zs + s.zw) * 100) + "%", style: { width: "16em", position: "relative" } }, h("i", { style: { width: Math.min(100, (s.cook || 0) * 100) + "%", background: "#e8c070" } }), ...s.seg ? [0, 1, 2].map((k) => h("b", { key: k, style: { position: "absolute", left: (s.zs + fb()[k]) * 100 + "%", top: 0, bottom: 0, width: (fb()[k + 1] - fb()[k]) * 100 + "%", background: FC[k] + "66", border: "2px solid " + FC[k], outline: s.fm === k ? "2px solid #fff" : "none", zIndex: s.fm === k ? 1 : 0, pointerEvents: "none" } })) : [h("b", { key: "z", style: { position: "absolute", left: s.zs * 100 + "%", top: 0, bottom: 0, width: "22%", border: "2px solid #5fd35f", pointerEvents: "none" } })]),
         s.noodle ? h("span", { className: "btn st2", style: { background: "transparent", borderColor: "transparent", boxShadow: "none", color: "#ffd24a", pointerEvents: "none", textAlign: "center", minWidth: "5.5em" } }, "② 放配料") : s.cook == null ? h("button", { className: "btn" + (s.gd ? " gd" : ""), onPointerDown: (e) => {
           if (e.button === 0) startCook();
         }, onClick: (e) => {
