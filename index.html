@@ -79,7 +79,7 @@ html.lp .tbtn{flex-direction:row!important;flex-wrap:wrap;justify-content:center
 html.lp .tbtn .btn{flex:1 1 40%}html.lp .tbtn .btn.big{flex:1 1 100%}
 html.lp .tcol{padding-bottom:2.5%!important}html.lp .tbtn{width:72%;gap:.4em .5em;align-self:center;margin:0}html.lp .tbtn .btn{font-size:.78em!important;padding:.35em .4em!important;margin:0!important}html.lp .tbtn .btn.big{font-size:.9em!important}html.lp .crbot{font-size:.78em!important;padding:.2em .4em!important;text-align:center!important}
 html:not(.sm) .vtog{display:none}
-.tsr{display:flex;gap:.5em;align-items:stretch}html.lp .tsr{display:contents}
+.tsr{display:flex;gap:.5em;align-items:stretch}.tbrk{flex:0 0 100%;height:0;margin:-.2em 0}html.lp .tsr{display:contents}
 html.lp .ov.hudr>.tman,html.lp .ov.hudr>.tsave,html.lp .ov.hudr>.vtog{order:9;position:static!important;flex:1 1 0!important;width:auto!important;min-width:0!important}html.lp .ov.hudr>.tsave{order:10}html.lp .ov.hudr>.vtog{order:11}
 @media (orientation:portrait) and (max-width:900px){
 html.ll.sm .wrap{--sw:min(100vh,calc(100vw*1.6));position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
@@ -2490,7 +2490,7 @@ function App() {
           G.dm = 5e3;
           G.spawnT = 0.1;
           G.scene = "shop";
-        }) }, "▶ 教學影片"), h("button", { className: "btn g", onClick: () => setAc(true) }, "成就"), h("div", { className: "tsr" }, h("button", { className: "btn g", onClick: () => setSt(true) }, "設定"), muteBtn("btn g qm")), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("div", { className: "crbot" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbb"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用")))
+        }) }, "▶ 教學影片"), h("button", { className: "btn g", onClick: () => setAc(true) }, "成就"), view === "p" && h("div", { className: "tbrk", "aria-hidden": true }), h("div", { className: "tsr" }, ...(view === "p" ? [muteBtn("btn g qm"), h("button", { key: "st", className: "btn g", onClick: () => setSt(true) }, "設定")] : [h("button", { key: "st", className: "btn g", onClick: () => setSt(true) }, "設定"), muteBtn("btn g qm")])), h("button", { className: "btn g vtog", onClick: tgView }, view === "p" ? "切換橫式" : "切換直式"), h("div", { className: "crbot" }, h("button", { onClick: () => setAi(true), style: LNK }, "作者資訊"), fbLink("fbb"), h("button", { onClick: () => setCr(true), style: LNK }, "素材使用")))
       )
     ),
     s.scene === "shop" && h("div", { className: "ov", style: { top: "2%", left: "1.5%" } }, h("div", { className: "bx mny" }, h("div", { style: { color: "#ffd24a", fontSize: "1.5em" } }, "¥ " + s.money))),
